@@ -22,7 +22,7 @@ const countLabel = `${entries.length} ${entries.length === 1 ? noun : `${noun}s`
     </div>
     <p class="home-group-text">{description}</p>
   </header>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-10">
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4">
     {entries.map((entry) => <Card entry={entry} />)}
   </div>
 </section>

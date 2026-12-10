@@ -136,14 +136,14 @@
 
 .home-group {
   scroll-margin-top: 1.5rem;
-  margin-top: 2.75rem;
-  margin-bottom: 3.5rem;
-  padding-top: 2.25rem;
+  margin-top: 2rem;
+  margin-bottom: 2.25rem;
+  padding-top: 1.5rem;
   border-top: 1px solid #e4e4e7;
 }
 
 .home-group-head {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.1rem;
 }
 
 .home-group-title {
