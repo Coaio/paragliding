@@ -63,7 +63,7 @@ export const APP_CATEGORIES: readonly {
   },
 ];
 
-export const PAGE_SIZE = 9;
+export const PAGE_SIZE = 18;
 
 export const CONTACT = {
   title: 'Contact us',

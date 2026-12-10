@@ -73,7 +73,7 @@ const minutes = readingMinutes(entry.body);
         {related.length > 0 && (
           <div id="related-post">
             <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8">Recommended for You</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-2 gap-3 md:gap-4">
               {related.map((item) => <Card entry={item} />)}
             </div>
           </div>
