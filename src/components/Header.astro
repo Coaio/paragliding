@@ -23,14 +23,14 @@ const isHome = pathname === '/';
     {isHome ? (
       <h1 class="site-brand">
         <a href={withBase('/')}>
-          <img class="rounded-full object-cover" src={withBase('/images/logo.png')} alt="" width="44" height="44" />
+          <img src={withBase('/images/logo.svg')} alt="" width="44" height="44" />
           <span class="site-title">{SITE.title}</span>
         </a>
       </h1>
     ) : (
       <div class="site-brand">
         <a href={withBase('/')}>
-          <img class="rounded-full object-cover" src={withBase('/images/logo.png')} alt="" width="44" height="44" />
+          <img src={withBase('/images/logo.svg')} alt="" width="44" height="44" />
           <span class="site-title">{SITE.title}</span>
         </a>
       </div>
