@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @source "../**/*.{astro,html,js,ts,md}";
+@source not "../lib/links.ts";
 
 .insert-link::before {
   content: "";

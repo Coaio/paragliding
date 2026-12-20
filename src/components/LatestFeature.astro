@@ -1,11 +1,15 @@
 ---
 import { latest } from '../data/latest';
+import { tagExternalUrl } from '../lib/links';
+
+const gliderUrl = tagExternalUrl(latest.glider.url, 'latest');
+const videoUrl = tagExternalUrl(latest.video.url, 'latest');
 ---
 
 <article class="latest" aria-labelledby="latest-title">
   <a
     class="latest-media"
-    href={latest.glider.url}
+    href={gliderUrl}
     target="_blank"
     rel="noopener"
     aria-label={`${latest.title} on NOVA`}
@@ -25,7 +29,7 @@ import { latest } from '../data/latest';
   </a>
   <div class="latest-body">
     <h3 id="latest-title" class="latest-title">
-      <a href={latest.glider.url} target="_blank" rel="noopener">{latest.title}</a>
+      <a href={gliderUrl} target="_blank" rel="noopener">{latest.title}</a>
     </h3>
     <p class="latest-text">{latest.description}</p>
     <ul class="latest-specs" aria-label="Key specs">
@@ -34,7 +38,7 @@ import { latest } from '../data/latest';
     <div class="latest-actions">
       <a
         class="latest-btn latest-btn-primary"
-        href={latest.video.url}
+        href={videoUrl}
         target="_blank"
         rel="noopener"
         title={latest.video.title}
@@ -44,7 +48,7 @@ import { latest } from '../data/latest';
         </svg>
         <span>{latest.video.label}</span>
       </a>
-      <a class="latest-btn latest-btn-ghost" href={latest.glider.url} target="_blank" rel="noopener">
+      <a class="latest-btn latest-btn-ghost" href={gliderUrl} target="_blank" rel="noopener">
         <span>{latest.glider.label}</span>
         <svg viewBox="0 0 24 24" aria-hidden="true" class="latest-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M7 17 17 7"></path>
