@@ -27,6 +27,7 @@ const groups = groupApplications(applications);
         description={group.description}
         entries={group.entries}
         noun="tool"
+        feature={group.id === 'weather'}
       />
     ))
   }

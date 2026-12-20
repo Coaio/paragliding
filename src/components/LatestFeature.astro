@@ -1,0 +1,56 @@
+---
+import { latest } from '../data/latest';
+---
+
+<article class="latest" aria-labelledby="latest-title">
+  <a
+    class="latest-media"
+    href={latest.glider.url}
+    target="_blank"
+    rel="noopener"
+    aria-label={`${latest.title} on NOVA`}
+  >
+    <img
+      src={latest.image.src}
+      alt={latest.image.alt}
+      width={latest.image.width}
+      height={latest.image.height}
+      referrerpolicy="no-referrer"
+      decoding="async"
+    />
+    <span class="latest-badges">
+      <span class="latest-badge"><span class="latest-dot" aria-hidden="true"></span>{latest.badge}</span>
+      <span class="latest-tag">{latest.tag}</span>
+    </span>
+  </a>
+  <div class="latest-body">
+    <h3 id="latest-title" class="latest-title">
+      <a href={latest.glider.url} target="_blank" rel="noopener">{latest.title}</a>
+    </h3>
+    <p class="latest-text">{latest.description}</p>
+    <ul class="latest-specs" aria-label="Key specs">
+      {latest.specs.map((spec) => <li>{spec}</li>)}
+    </ul>
+    <div class="latest-actions">
+      <a
+        class="latest-btn latest-btn-primary"
+        href={latest.video.url}
+        target="_blank"
+        rel="noopener"
+        title={latest.video.title}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="latest-icon">
+          <path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path>
+        </svg>
+        <span>{latest.video.label}</span>
+      </a>
+      <a class="latest-btn latest-btn-ghost" href={latest.glider.url} target="_blank" rel="noopener">
+        <span>{latest.glider.label}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="latest-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17 17 7"></path>
+          <path d="M8 7h9v9"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</article>
