@@ -1,20 +1,17 @@
 import type { APIRoute } from 'astro';
-import { entryHref, loadEntries, tagGroups } from '../lib/content';
+import { entryHref, loadEntries } from '../lib/content';
 import { SITE, withBase } from '../lib/site';
 
 export const GET: APIRoute = async ({ site }) => {
   const origin = site?.origin ?? SITE.url;
   const { all } = await loadEntries();
-  const tags = await tagGroups();
   const paths = [
     '/',
     '/about/',
     '/applications/',
     '/tutorials/',
     '/contact-us/',
-    '/tags/',
     ...all.map((entry) => entryHref(entry)),
-    ...tags.map((tag) => `/tags/${tag.slug}/`),
   ];
   const urls = paths
     .map((path) => `  <url><loc>${new URL(withBase(path), origin).href}</loc></url>`)
