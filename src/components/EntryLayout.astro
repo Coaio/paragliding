@@ -6,7 +6,8 @@ import Breadcrumb from './Breadcrumb.astro';
 import Card from './Card.astro';
 import type { Entry } from '../lib/content';
 import { loadEntries, relatedEntries } from '../lib/content';
-import { SECTIONS, SITE, humanize, imageSrc, longDate, machineDate, readingMinutes, withBase } from '../lib/site';
+import { SECTIONS, SITE, absoluteUrl, humanize, imageSrc, longDate, machineDate, readingMinutes, withBase } from '../lib/site';
+import { operatingSystems } from '../lib/platforms';
 
 interface Props {
   entry: Entry;
@@ -18,6 +19,32 @@ const { all } = await loadEntries();
 const related = relatedEntries(entry, all);
 const section = SECTIONS[entry.collection];
 const minutes = readingMinutes(entry.body);
+const origin = Astro.site?.origin ?? SITE.url;
+const pageUrl = new URL(Astro.url.pathname, origin).href;
+const entryImage = absoluteUrl(imageSrc(entry.data.image), origin);
+const isApp = entry.collection === 'applications';
+const systems = operatingSystems(entry);
+const entryLd: Record<string, unknown> = isApp
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: entry.data.title,
+      description: entry.data.description,
+      url: pageUrl,
+      applicationCategory: 'SportsApplication',
+      ...(systems.length > 0 ? { operatingSystem: systems.join(', ') } : {}),
+      image: entryImage,
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'LearningResource',
+      name: entry.data.title,
+      description: entry.data.description,
+      url: pageUrl,
+      image: entryImage,
+      learningResourceType: 'Video tutorial',
+      inLanguage: 'en',
+    };
 ---
 
 <Base
@@ -25,6 +52,7 @@ const minutes = readingMinutes(entry.body);
   description={entry.data.description}
   image={imageSrc(entry.data.image)}
   keywordsExtra={entry.data.tags}
+  jsonLd={entryLd}
 >
   <Breadcrumb
     items={[

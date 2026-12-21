@@ -1,0 +1,122 @@
+---
+import { PLATFORMS } from '../lib/platforms';
+---
+
+<div class="finder" data-finder role="search" aria-label="Search apps and tutorials">
+  <div class="finder-field">
+    <svg class="finder-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m20 20-3.5-3.5"></path>
+    </svg>
+    <input
+      id="finder-input"
+      class="finder-input"
+      type="search"
+      placeholder="Search apps & tutorials…"
+      aria-label="Search apps and tutorials"
+      autocomplete="off"
+      spellcheck="false"
+      enterkeyhint="search"
+      data-finder-input
+    />
+    <button type="button" class="finder-clear" data-finder-clear aria-label="Clear search" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6 6 18"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="finder-pills" role="group" aria-label="Filter by platform">
+    <button type="button" class="finder-pill" data-platform="all" aria-pressed="true">All</button>
+    {PLATFORMS.map((platform) => (
+      <button type="button" class="finder-pill" data-platform={platform.id} aria-pressed="false">{platform.label}</button>
+    ))}
+  </div>
+  <p class="finder-status" data-finder-status aria-live="polite"></p>
+</div>
+
+<div class="finder-empty" data-finder-empty hidden>
+  <p class="finder-empty-title">No matching tools</p>
+  <p class="finder-empty-text">Try a different word, or clear the filters to see everything again.</p>
+  <button type="button" class="finder-reset" data-finder-reset>Reset</button>
+</div>
+
+<script>
+  const finder = document.querySelector<HTMLElement>('[data-finder]');
+  if (finder) {
+    const input = finder.querySelector<HTMLInputElement>('[data-finder-input]')!;
+    const clear = finder.querySelector<HTMLButtonElement>('[data-finder-clear]')!;
+    const status = finder.querySelector<HTMLElement>('[data-finder-status]')!;
+    const pills = Array.from(finder.querySelectorAll<HTMLButtonElement>('[data-platform]'));
+    const empty = document.querySelector<HTMLElement>('[data-finder-empty]');
+    const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-group]'));
+    const latest = document.querySelector<HTMLElement>('.latest');
+    let platform = 'all';
+
+    const normalize = (value: string) =>
+      value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
+    function apply() {
+      const query = normalize(input.value);
+      const terms = query.split(/\s+/).filter(Boolean);
+      const active = terms.length > 0 || platform !== 'all';
+      let visible = 0;
+
+      for (const group of groups) {
+        const cards = Array.from(group.querySelectorAll<HTMLElement>('[data-card]'));
+        let shown = 0;
+        for (const card of cards) {
+          const haystack = normalize(card.dataset.search ?? '');
+          const platforms = (card.dataset.platforms ?? '').split(' ').filter(Boolean);
+          const matchesText = terms.every((term) => haystack.includes(term));
+          const matchesPlatform = platform === 'all' || platforms.includes(platform);
+          const show = matchesText && matchesPlatform;
+          card.hidden = !show;
+          if (show) shown += 1;
+        }
+        group.hidden = shown === 0;
+        const count = group.querySelector<HTMLElement>('[data-count]');
+        if (count) {
+          const total = Number(count.dataset.total ?? cards.length);
+          const noun = group.dataset.noun ?? 'tool';
+          const n = active ? shown : total;
+          count.textContent = active && shown !== total
+            ? `${shown} of ${total} ${total === 1 ? noun : noun + 's'}`
+            : `${n} ${n === 1 ? noun : noun + 's'}`;
+        }
+        visible += shown;
+      }
+
+      if (latest) latest.hidden = active;
+      clear.hidden = input.value.length === 0;
+      if (empty) empty.hidden = visible > 0;
+      status.textContent = active
+        ? `${visible} ${visible === 1 ? 'result' : 'results'}`
+        : '';
+      document.documentElement.classList.toggle('is-filtering', active);
+    }
+
+    function reset() {
+      input.value = '';
+      platform = 'all';
+      for (const pill of pills) pill.setAttribute('aria-pressed', String(pill.dataset.platform === 'all'));
+      apply();
+      input.focus();
+    }
+
+    input.addEventListener('input', apply);
+    input.addEventListener('search', apply);
+    clear.addEventListener('click', () => {
+      input.value = '';
+      apply();
+      input.focus();
+    });
+    for (const pill of pills) {
+      pill.addEventListener('click', () => {
+        platform = pill.dataset.platform ?? 'all';
+        for (const other of pills) other.setAttribute('aria-pressed', String(other === pill));
+        apply();
+      });
+    }
+    empty?.querySelector('[data-finder-reset]')?.addEventListener('click', reset);
+  }
+</script>

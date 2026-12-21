@@ -4,8 +4,8 @@ date: 2026-11-24
 aliases: ["/posts/spots-guru/"]
 tags: ["applications", "web", "weather"]
 category: "weather"
-description: "Spots Guru ranks nearby flying sites against the forecast and tells you where and when to go."
-summary: "Spots Guru ranks nearby flying sites against the forecast and tells you where and when to go."
+description: "Spots Guru ranks nearby paragliding sites against the forecast and shows the best time slots, with live wind and thermal maps for free-flight pilots."
+summary: "Spots Guru ranks nearby paragliding sites against the forecast and shows the best time slots, with live wind and thermal maps for free-flight pilots."
 image: "images/spots-guru.png"
 ---
 

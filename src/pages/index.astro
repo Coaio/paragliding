@@ -1,14 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import HomeGroup from '../components/HomeGroup.astro';
+import Finder from '../components/Finder.astro';
 import { groupApplications, loadEntries } from '../lib/content';
-import { SECTIONS } from '../lib/site';
+import { SECTIONS, SITE } from '../lib/site';
 
 const { applications, tutorials } = await loadEntries();
 const groups = groupApplications(applications);
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.title,
+  url: SITE.url + '/',
+  description: SITE.description,
+};
 ---
 
-<Base>
+<Base jsonLd={websiteLd}>
   <section class="home-intro">
     <nav class="home-jump" aria-label="Categories">
       {
@@ -18,6 +26,7 @@ const groups = groupApplications(applications);
       }
       <a href="#tutorials">{SECTIONS.tutorials.title}</a>
     </nav>
+    <Finder />
   </section>
   {
     groups.map((group) => (

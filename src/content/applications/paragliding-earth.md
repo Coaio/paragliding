@@ -4,8 +4,8 @@ date: 2026-11-25
 weight: 10
 tags: ["applications", "web"]
 category: "weather"
-description: "Paragliding Earth is the worldwide directory of launch sites that other maps still pull from."
-summary: "Paragliding Earth is the worldwide directory of launch sites that other maps still pull from."
+description: "Paragliding Earth is the worldwide directory of paragliding launch sites, with locations, wind directions, and pilot notes that other flying maps reuse."
+summary: "Paragliding Earth is the worldwide directory of paragliding launch sites, with locations, wind directions, and pilot notes that other flying maps reuse."
 image: "images/paragliding-earth.png"
 ---
 

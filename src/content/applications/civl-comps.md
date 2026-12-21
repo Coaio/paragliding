@@ -4,8 +4,8 @@ date: 2026-11-25
 weight: 10
 tags: ["applications", "web", "contests"]
 category: "contests"
-description: "CIVL Comps is the FAI calendar of hang gliding and paragliding events, and the world pilot ranking."
-summary: "CIVL Comps is the FAI calendar of hang gliding and paragliding events, and the world pilot ranking."
+description: "Find sanctioned FAI paragliding and hang gliding competitions on CIVL Comps, check results and entry lists, and follow the world pilot ranking."
+summary: "Find sanctioned FAI paragliding and hang gliding competitions on CIVL Comps, check results and entry lists, and follow the world pilot ranking."
 image: "images/civl-comps.png"
 ---
 

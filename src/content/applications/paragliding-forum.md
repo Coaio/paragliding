@@ -4,8 +4,8 @@ date: 2026-11-25
 weight: 10
 tags: ["applications", "web"]
 category: "reference"
-description: "Paragliding Forum is the long-running English-language board where pilots compare gear, sites, and incidents."
-summary: "Paragliding Forum is the long-running English-language board where pilots compare gear, sites, and incidents."
+description: "Paragliding Forum is the long-running English-language board where pilots compare paragliding gear, flying sites, and incident reports going back years."
+summary: "Paragliding Forum is the long-running English-language board where pilots compare paragliding gear, flying sites, and incident reports going back years."
 image: "images/paragliding-forum.png"
 ---
 

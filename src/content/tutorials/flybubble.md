@@ -3,8 +3,8 @@ title: "Flybubble"
 date: 2026-11-24
 weight: 4
 tags: ["tutorials"]
-description: "Flybubble films gear in the air and, more recently, the technique behind it."
-summary: "Flybubble films gear in the air and, more recently, the technique behind it."
+description: "Flybubble's YouTube channel films paragliding gear in the air, comparing wings and harnesses, and more recently teaches the technique behind flying it."
+summary: "Flybubble's YouTube channel films paragliding gear in the air, comparing wings and harnesses, and more recently teaches the technique behind flying it."
 image: "images/flybubble.jpg"
 ---
 

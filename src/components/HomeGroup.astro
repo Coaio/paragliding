@@ -16,11 +16,11 @@ const { id, title, description, entries, noun, feature = false } = Astro.props;
 const countLabel = `${entries.length} ${entries.length === 1 ? noun : `${noun}s`}`;
 ---
 
-<section class="home-group" id={id} aria-labelledby={`${id}-title`}>
+<section class="home-group" id={id} aria-labelledby={`${id}-title`} data-group data-noun={noun}>
   <header class="home-group-head">
     <div class="home-group-title">
       <h2 id={`${id}-title`}>{title}</h2>
-      <p class="home-count">{countLabel}</p>
+      <p class="home-count" data-count data-total={entries.length}>{countLabel}</p>
     </div>
     <p class="home-group-text">{description}</p>
   </header>
