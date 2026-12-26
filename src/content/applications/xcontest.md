@@ -1,6 +1,6 @@
 ---
 title: "XContest"
-date: 2026-11-24
+date: 2026-12-27
 aliases: ["/posts/xcontest/"]
 tags: ["applications", "web", "contests"]
 category: "contests"
@@ -23,7 +23,7 @@ You can upload as many flights as you like. A season ranking uses your best flig
 
 ## Uploading
 
-The shortest path is XCTrack: record the flight, then send it to XContest from the track list. You can also upload the file yourself after you log in. Some contests close the claim window a set number of days after the flight, so do not leave a track on the phone for a month.
+The shortest path is XCTrack: record the flight, then send it to XContest from the track list. You can also upload the file yourself after you log in. The World XContest closes the claim window 14 days after the flight, and national contests can differ, so do not leave a track on the phone for a month.
 
 A track joined together from two devices is rejected. Use one logger for the whole flight.
 

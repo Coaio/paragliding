@@ -1,6 +1,6 @@
 ---
 title: "Spots Guru"
-date: 2026-11-24
+date: 2026-12-27
 aliases: ["/posts/spots-guru/"]
 tags: ["applications", "web", "weather"]
 category: "weather"
@@ -15,7 +15,7 @@ The same atlas covers kitesurfing, surfing, wing foiling, and windsurfing. For f
 
 ## How a session is chosen
 
-You set what you fly. The site then looks at wind, and at the other limits you put on a spot, and marks the hours that fit. High-resolution models such as AROME 1.3, ICON-D2, and RRFS CONUS are used for the short range. GFS covers the 16-day outlook. You can compare up to 16 models instead of trusting one.
+You set what you fly. The site then looks at wind, and at the other limits you put on a spot, and marks the hours that fit. High-resolution models such as AROME 1.3, ICON-D2, RRFS CONUS, and MeteoSwiss's ICON-CH1 and ICON-CH2 are used for the short range. GFS covers the 16-day outlook. You can compare up to 16 models instead of trusting one.
 
 Live wind comes from open weather-station data, so a good slot on the model can be checked against what the stations are reporting.
 

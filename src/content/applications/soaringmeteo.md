@@ -1,6 +1,6 @@
 ---
 title: "Soaringmeteo"
-date: 2026-12-10
+date: 2026-12-27
 weight: 10
 tags: ["applications", "web", "weather"]
 category: "weather"
@@ -9,6 +9,6 @@ summary: "Soaringmeteo publishes free WRF and GFS forecasts for paragliding, han
 image: "images/soaringmeteo.png"
 ---
 
-Soaringmeteo is a free forecast site for soaring pilots. Its description lists WRF and GFS models for paragliding, hang gliding and gliding. The XCmap guide says a Swiss non-profit club runs it and that it is funded by donations.
+Soaringmeteo is a free forecast site for soaring pilots. It offers a one-week worldwide outlook based on GFS at 25 km resolution, and WRF forecasts for the Alps at 2 km or 6 km for up to four days. A Swiss association, Club Soaringmeteo, runs it on donations and without ads. There is no store app, but the web version can be installed on a phone.
 
 [Soaringmeteo.org](https://soaringmeteo.org/)

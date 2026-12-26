@@ -1,6 +1,6 @@
 ---
 title: "XC Vario"
-date: 2026-11-25
+date: 2026-12-27
 weight: 10
 tags: ["applications", "android"]
 category: "instruments"
@@ -10,6 +10,8 @@ image: "images/xc-vario.png"
 ---
 
 XC Vario is an Android vario from theFlightVario. It mixes the phone's barometer with the motion sensors so the tone reacts faster than a barometer-only app. The audio can be tuned. A phone in a pocket is still a phone: the sensor quality depends on the handset, and the battery runs down with the screen and GPS on.
+
+It logs an IGC file with a valid G-record, shows openAIP airspace, and can share your position through PureTrack and SafeSky. The same maker offers two simpler apps, Fly Vario and Hike Vario.
 
 Use it as a vario and a logger. It does not replace a look at the airspace before you take off.
 

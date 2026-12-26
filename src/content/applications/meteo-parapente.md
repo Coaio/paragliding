@@ -1,8 +1,8 @@
 ---
 title: "Meteo-Parapente"
-date: 2026-11-25
+date: 2026-12-27
 weight: 10
-tags: ["applications", "web", "weather"]
+tags: ["applications", "web", "ios", "weather"]
 category: "weather"
 description: "Meteo-Parapente is a free-flight forecast with thermal maps and soundings from its own model."
 summary: "Meteo-Parapente is a free-flight forecast with thermal maps and soundings from its own model."
@@ -11,7 +11,7 @@ image: "images/meteo-parapente.png"
 
 Meteo-Parapente is a forecast made for paragliding, not a general weather site with a wind layer added on. It runs its own model and draws thermal maps, wind, cloud, and a sounding you can drop on the route you mean to fly.
 
-The daily picture is there to brief from. Finer products sit behind an account. Check the model against a second source, such as Windy or SkySight, when the day matters.
+The daily picture is there to brief from. Finer products need a subscription, listed at 36 euros a year. It does not renew by itself unless you choose that. Check the model against a second source, such as Windy or SkySight, when the day matters.
 
 ## How to read a point
 
@@ -23,3 +23,5 @@ The daily picture is there to brief from. Finer products sit behind an account. 
 The model does not know your site's venturi or the local rule about which direction is too much. Use it with a site guide.
 
 [Meteo-Parapente](https://meteo-parapente.com/)
+
+[App Store](https://apps.apple.com/app/id1255974302)

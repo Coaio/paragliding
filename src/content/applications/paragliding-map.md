@@ -15,7 +15,7 @@ Open it before you leave home. The map mixes flying sites with forecasts, live s
 
 ## What is on the map
 
-The developer currently lists more than 15,000 launches, 7,500 landings, 30,000 weather stations, and 39,000 webcams. Site data comes from the DHV, Flyland, the FFVL, Paragliding Earth, and other official sources. Each site links back to the original page.
+The developer lists more than 17,000 launches, 9,000 landings, 36,000 active weather stations, and 39,000 webcams. Site data comes from the DHV, Flyland, the FFVL, Paragliding Earth, and other official sources. Each site links back to the original page.
 
 - Photos of takeoff and landing, and a 3D view.
 - Hike-and-fly trails, plus ski lifts, cable cars, and gondolas.
