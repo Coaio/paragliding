@@ -1,8 +1,8 @@
 ---
 title: "Burnair"
-date: 2026-11-25
+date: 2026-12-27
 weight: 10
-tags: ["applications", "web", "weather"]
+tags: ["applications", "web", "ios", "weather"]
 category: "weather"
 description: "Burnair is a flying map for the Alps: wind, thermals, launch pages, airspace, and NOTAMs."
 summary: "Burnair is a flying map for the Alps: wind, thermals, launch pages, airspace, and NOTAMs."
@@ -23,3 +23,5 @@ Use it the evening before, then again in the morning. A five-day overview tells 
 Burnair does not know the rotor behind your ridge. Pair it with a live station such as Holfuy or SpotAiR, and with someone who flies the site.
 
 [burnair.cloud](https://burnair.cloud/)
+
+[App Store](https://apps.apple.com/app/id1495320175)

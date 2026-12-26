@@ -1,6 +1,6 @@
 ---
 title: "SIDEKIK"
-date: 2026-11-24
+date: 2026-12-27
 aliases: ["/posts/sidekik/"]
 tags: ["applications", "android", "ios"]
 category: "contests"
@@ -40,5 +40,7 @@ Connect XContest, Garmin Connect, or Suunto and Sidekik imports activities for y
 Two limits are worth knowing. XContest flights have to be submitted to XContest on the day you flew, or Sidekik cannot import them later. DHV-XC has no connection yet.
 
 [SIDEKIK](https://www.sidekik.cloud/en)
+
+[App Store](https://apps.apple.com/app/id6738481976)
 
 [![Get it on Google Play](../../../static/images/google-play.png)](https://play.google.com/store/apps/details?id=com.armadaar5org.sidekikapp)

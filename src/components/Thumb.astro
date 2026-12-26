@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { localImage } from '../lib/images';
+import { imageSrc } from '../lib/site';
+
+interface Props {
+  image: string;
+  alt?: string;
+  /** Largest width the picture is shown at, in CSS pixels. */
+  size?: number;
+  eager?: boolean;
+}
+
+const { image, alt = '', size = 220, eager = false } = Astro.props;
+const meta = localImage(image);
+const loading = eager ? 'eager' : 'lazy';
+const width = meta ? Math.min(meta.width, size * 2) : undefined;
+// Some logos only exist as tiny favicons: cap how far they are blown up.
+const cap = meta ? `max-width:${Math.round(meta.width * 1.5)}px;max-height:${Math.round(meta.height * 1.5)}px` : undefined;
+---
+
+{
+  meta ? (
+    <Image class="thumb" src={meta} alt={alt} width={width!} format="webp" loading={loading} decoding="async" style={cap} />
+  ) : (
+    <img class="thumb" src={imageSrc(image)} alt={alt} loading={loading} decoding="async" />
+  )
+}

@@ -1,6 +1,6 @@
 ---
 title: "Wingman"
-date: 2026-11-25
+date: 2026-12-27
 weight: 10
 tags: ["applications", "ios"]
 category: "instruments"
@@ -13,8 +13,10 @@ Wingman is a flight app for iPhone, with a vario that also runs on the Apple Wat
 
 It is the simpler of the iPhone instruments. Pilots who want a fully rebuilt screen, or a competition task with many fields, usually pick Flyskyhy instead.
 
-The app is free to download. Extra features are paid. It does not run on Android.
+The app is free to download. Extra features are paid. It does not run on Android yet; the maker says a version is coming.
 
 Try the vario on the ground: lift the phone, check the tone, and read the screen in sun before you trust it in the air.
 
 [Wingman](https://www.wingmanfly.app/)
+
+[App Store](https://apps.apple.com/app/id1563883190)

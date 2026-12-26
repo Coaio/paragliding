@@ -4,10 +4,13 @@ import Base from '../layouts/Base.astro';
 import Aside from './Aside.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import Card from './Card.astro';
+import Thumb from './Thumb.astro';
 import type { Entry } from '../lib/content';
 import { loadEntries, relatedEntries } from '../lib/content';
-import { SECTIONS, SITE, absoluteUrl, humanize, imageSrc, longDate, machineDate, readingMinutes, withBase } from '../lib/site';
-import { operatingSystems } from '../lib/platforms';
+import { APP_CATEGORIES, SECTIONS, SITE, absoluteUrl, humanize, imageSrc, longDate, machineDate, readingMinutes, withBase } from '../lib/site';
+import { entryLinks } from '../lib/entry-links';
+import { tagExternalUrl } from '../lib/links';
+import { PLATFORMS, entryPlatforms, operatingSystems } from '../lib/platforms';
 
 interface Props {
   entry: Entry;
@@ -16,13 +19,26 @@ interface Props {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { all } = await loadEntries();
-const related = relatedEntries(entry, all);
+const [first, second, ...rest] = relatedEntries(entry, all, 7);
+const related = [first, second].filter(Boolean);
+const more = rest;
 const section = SECTIONS[entry.collection];
 const minutes = readingMinutes(entry.body);
 const origin = Astro.site?.origin ?? SITE.url;
 const pageUrl = new URL(Astro.url.pathname, origin).href;
 const entryImage = absoluteUrl(imageSrc(entry.data.image), origin);
 const isApp = entry.collection === 'applications';
+const category = isApp && 'category' in entry.data ? APP_CATEGORIES.find((item) => item.id === entry.data.category) : undefined;
+const asideTitle = category ? `More in ${category.title.toLowerCase()}` : 'More tutorials';
+const platformIds = entryPlatforms(entry);
+const platforms = PLATFORMS.filter((platform) => platformIds.includes(platform.id));
+const links = entryLinks(entry);
+const siteLabel = isApp ? 'Visit website' : /youtube\.com/.test(links.site ?? '') ? 'Watch on YouTube' : 'Visit website';
+const actions = [
+  { label: siteLabel, url: links.site },
+  { label: 'App Store', url: links.appStore },
+  { label: 'Google Play', url: links.googlePlay },
+].filter((action): action is { label: string; url: string } => Boolean(action.url));
 const systems = operatingSystems(entry);
 const entryLd: Record<string, unknown> = isApp
   ? {
@@ -60,36 +76,45 @@ const entryLd: Record<string, unknown> = isApp
       { href: `/${entry.collection}/`, label: section.title },
     ]}
   />
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-14">
     <article class="md:col-span-2 prose lg:prose-lg">
-      <header class="not-prose">
-        <h1 id="title" class="text-4xl font-bold leading-normal">{entry.data.title}</h1>
-        <div id="lead" class="my-6">
-          <p class="font-bold">{entry.data.description}</p>
+      <header class="entry-head not-prose">
+        <div class="entry-title">
+          {isApp && <figure class="entry-logo"><Thumb image={entry.data.image} size={96} eager /></figure>}
+          <div>
+            <h1 id="title">{entry.data.title}</h1>
+            {platforms.length > 0 && (
+              <ul class="entry-platforms" aria-label="Runs on">
+                {platforms.map((platform) => <li>{platform.label}</li>)}
+              </ul>
+            )}
+          </div>
         </div>
-        <div id="writer" class="flex items-center space-x-4">
-          <ul class="flex items-center space-x-4 flex-nowrap whitespace-nowrap overflow-x-auto">
-            <li class="font-semibold my-2">{SITE.author}</li>
-            <li class="before:content-['•'] before:mr-2 before:opacity-50 my-2">
-              <time datetime={machineDate(entry.data.date)}>{longDate(entry.data.date)}</time>
-            </li>
-            <li class="before:content-['•'] before:mr-2 before:opacity-50 my-2">
-              {minutes} min read
-            </li>
-          </ul>
-        </div>
+        <p class="entry-lead">{entry.data.description}</p>
+        {actions.length > 0 && (
+          <div class="entry-actions">
+            {actions.map((action, index) => (
+              <a class:list={['entry-btn', index === 0 && 'entry-btn-primary']} href={tagExternalUrl(action.url)} target="_blank" rel="noopener">
+                {action.label}
+              </a>
+            ))}
+          </div>
+        )}
+        <p class="entry-meta">
+          <time datetime={machineDate(entry.data.date)}>{longDate(entry.data.date)}</time> · {minutes} min read
+        </p>
       </header>
-      <figure id="featureimage" class="rounded-xl">
-        <img class="rounded-lg w-full h-auto" src={imageSrc(entry.data.image)} alt={entry.data.title} />
-      </figure>
+      {!isApp && (
+        <figure class="entry-photo"><Thumb image={entry.data.image} alt={entry.data.title} size={760} eager /></figure>
+      )}
       <div id="content" class="mb-14">
         <Content />
         {entry.data.tags.length > 0 && (
-          <ul id="taxonomy" class="not-prose flex items-center space-x-4 flex-nowrap whitespace-nowrap overflow-x-auto">
-            <li class="font-semibold my-4">Tags:</li>
+          <ul id="taxonomy" class="not-prose flex flex-wrap items-center gap-2 text-sm mt-10">
+            <li class="font-semibold mr-1">Tags:</li>
             {entry.data.tags.map((tag) => (
               <li>
-                <a class="py-2 px-6 border rounded-full hover:bg-zinc-100 active:bg-zinc-300" href={withBase(`/tags/${tag}/`)}>
+                <a class="inline-block py-1.5 px-4 border border-zinc-200 rounded-full hover:bg-zinc-100 active:bg-zinc-300" href={withBase(`/tags/${tag}/`)}>
                   {humanize(tag)}
                 </a>
               </li>
@@ -100,7 +125,7 @@ const entryLd: Record<string, unknown> = isApp
       <footer id="content-footer" class="not-prose">
         {related.length > 0 && (
           <div id="related-post">
-            <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8">Recommended for You</h2>
+            <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8">Similar picks</h2>
             <div class="grid grid-cols-2 gap-3 md:gap-4">
               {related.map((item) => <Card entry={item} />)}
             </div>
@@ -109,7 +134,7 @@ const entryLd: Record<string, unknown> = isApp
       </footer>
     </article>
     <aside class="md:col-span-1">
-      <Aside />
+      <Aside title={asideTitle} entries={more} />
     </aside>
   </div>
 </Base>

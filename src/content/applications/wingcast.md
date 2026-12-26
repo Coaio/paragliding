@@ -1,6 +1,6 @@
 ---
 title: "Wingcast"
-date: 2026-12-10
+date: 2026-12-27
 weight: 10
 tags: ["applications", "web", "weather"]
 category: "weather"
@@ -9,6 +9,8 @@ summary: "Wingcast is a free thermal forecast for paragliding sites in Switzerla
 image: "images/wingcast.svg"
 ---
 
-Wingcast gives a three-day thermal forecast and flying weather for each launch in Switzerland. The page is in German, and the maker says the pilot makes the final decision.
+Wingcast gives a three-day thermal forecast and flying weather for more than 500 launches in Switzerland and just over the border: wind, thermal strength, cloud base, and foehn risk, each with a plain-language explanation. It is available in German, French, Italian, and English.
+
+It is still a beta and free for now, with sign-up by email. The makers warn that some sites may be missing and some launch directions wrong, so check each launch locally.
 
 [Wingcast.ch](https://www.wingcast.ch/)

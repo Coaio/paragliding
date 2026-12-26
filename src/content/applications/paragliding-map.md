@@ -1,8 +1,8 @@
 ---
 title: "Paragliding Map"
-date: 2026-11-24
+date: 2026-12-27
 aliases: ["/posts/paragliding-map/"]
-tags: ["applications", "android", "feature"]
+tags: ["applications", "web", "android", "ios", "feature"]
 category: "weather"
 description: "Paragliding Map shows launch sites, forecasts, webcams, and airspace so you can see where it is flyable."
 summary: "Paragliding Map shows launch sites, forecasts, webcams, and airspace so you can see where it is flyable."
@@ -37,5 +37,7 @@ Many features are free and carry advertising. An in-app purchase turns the ads o
 You can also send an SOS or an "I need a ride" message to friends, with your GPS position. That is a convenience message, not a rescue beacon.
 
 [ParaglidingMap.com](https://www.paraglidingmap.com/)
+
+[App Store](https://apps.apple.com/app/id449161459)
 
 [![Get it on Google Play](../../../static/images/google-play.png)](https://play.google.com/store/apps/details?id=com.paraglidingmap)

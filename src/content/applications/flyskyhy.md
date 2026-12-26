@@ -1,6 +1,6 @@
 ---
 title: "Flyskyhy"
-date: 2026-11-25
+date: 2026-12-27
 weight: 10
 tags: ["applications", "ios"]
 category: "instruments"
@@ -23,3 +23,5 @@ The screens are built from pieces you can move, resize, and remove. Airspace and
 It does not run on Android. Competition pilots who want a dozen fields on one screen tend to stay with it. A simpler iPhone vario is enough if you only want a beep and a log.
 
 [Flyskyhy.com](https://flyskyhy.com/)
+
+[App Store](https://apps.apple.com/app/id516879039)

@@ -1,8 +1,8 @@
 ---
 title: "Windy"
-date: 2026-11-24
+date: 2026-12-27
 aliases: ["/posts/windy/", "/applications/windy/"]
-tags: ["applications", "web", "weather"]
+tags: ["applications", "web", "android", "ios", "weather"]
 category: "weather"
 description: "Windy is the animated forecast map pilots use to compare wind, cloud, and rain before a flight."
 summary: "Windy is the animated forecast map pilots use to compare wind, cloud, and rain before a flight."
@@ -22,8 +22,10 @@ The point for free flight is not the animation itself. It is being able to chang
 
 Save the launches you actually fly and check them the evening before, then again in the morning. Windy does not know your site's rotor, the venturi in the gap, or the local rule about which wind is too much. Use it with a site guide such as Paragliding Map or Spots Guru, and with a look out of the window.
 
-There is a website and an Android app.
+There is a website, plus apps for Android and iPhone.
 
 [Windy.com](https://www.windy.com)
+
+[App Store](https://apps.apple.com/app/id1161387262)
 
 [![Get it on Google Play](../../../static/images/google-play.png)](https://play.google.com/store/apps/details?id=com.windyty.android)

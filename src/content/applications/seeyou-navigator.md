@@ -1,6 +1,6 @@
 ---
 title: "SeeYou Navigator"
-date: 2026-11-25
+date: 2026-12-27
 weight: 10
 tags: ["applications", "android", "ios"]
 category: "instruments"
@@ -24,5 +24,7 @@ It is aimed at soaring as well as paragliding and hang gliding, so the final-gli
 The layout can be rearranged, and the screen works in portrait or landscape. Read the airspace on the ground first. A warning on a phone is late if you have not looked at the map.
 
 [Naviter](https://naviter.com/paragliding/)
+
+[App Store](https://apps.apple.com/app/id1485383554)
 
 [![Get it on Google Play](../../../static/images/google-play.png)](https://play.google.com/store/apps/details?id=com.naviter.SeeYouNavigator)

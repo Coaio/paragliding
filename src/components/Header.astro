@@ -2,7 +2,6 @@
 import { MENU, SITE, menuState, withBase } from '../lib/site';
 
 const pathname = Astro.url.pathname;
-const isHome = pathname === '/';
 ---
 
 <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -10,7 +9,9 @@ const isHome = pathname === '/';
     <button
       class="menu-toggle flex items-center rounded-full p-3 bg-zinc-100 hover:bg-zinc-200 toggle-button"
       data-target="menu-bar"
-      aria-label="Open menu"
+      type="button"
+      aria-label="Menu"
+      aria-expanded="false"
       aria-controls="menu-bar"
     >
       <svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
@@ -20,21 +21,12 @@ const isHome = pathname === '/';
         ></path>
       </svg>
     </button>
-    {isHome ? (
-      <h1 class="site-brand">
-        <a href={withBase('/')}>
-          <img src={withBase('/images/logo.svg')} alt="" width="44" height="44" />
-          <span class="site-title">{SITE.title}</span>
-        </a>
-      </h1>
-    ) : (
-      <div class="site-brand">
-        <a href={withBase('/')}>
-          <img src={withBase('/images/logo.svg')} alt="" width="44" height="44" />
-          <span class="site-title">{SITE.title}</span>
-        </a>
-      </div>
-    )}
+    <div class="site-brand">
+      <a href={withBase('/')}>
+        <img src={withBase('/images/logo.svg')} alt="" width="44" height="44" />
+        <span class="site-title">{SITE.title}</span>
+      </a>
+    </div>
     <nav id="menu-bar" class="site-nav close">
       <ul class="site-nav-list flex items-center">
         {MENU.map((item) => {

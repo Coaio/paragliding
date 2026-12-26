@@ -15,7 +15,7 @@ const year = new Date().getUTCFullYear();
     </div>
     <nav aria-label="Footer">
       <ul class="flex flex-wrap items-center gap-x-5 gap-y-2">
-        {MENU.map((item) => (
+        {[...MENU, { name: 'About', href: '/about/' }].map((item) => (
           <li><a class="decoration-auto hover:underline font-semibold" href={withBase(item.href)}>{item.name}</a></li>
         ))}
       </ul>

@@ -1,37 +1,32 @@
 ---
 import type { Entry } from '../lib/content';
 import { entryHref } from '../lib/content';
-import { imageSrc } from '../lib/site';
-import { entryPlatforms, searchText } from '../lib/platforms';
+import { PLATFORMS, entryPlatforms, searchText } from '../lib/platforms';
+import Thumb from './Thumb.astro';
 
 interface Props {
   entry: Entry;
 }
 
 const { entry } = Astro.props;
-const href = entryHref(entry);
-const src = imageSrc(entry.data.image);
 const platforms = entryPlatforms(entry);
-const searchable = searchText(entry);
+const labels = PLATFORMS.filter((platform) => platforms.includes(platform.id)).map((platform) => platform.label);
 ---
 
 <article
-  class="relative group bg-zinc-100 hover:bg-blue-100 rounded-2xl"
+  class="card relative group bg-zinc-100 hover:bg-blue-100 rounded-2xl"
   data-card
-  data-search={searchable}
+  data-search={searchText(entry)}
   data-platforms={platforms.join(' ')}
 >
-  <a class="insert-link" href={href}><span class="sr-only">{entry.data.title}</span></a>
-  <figure class="relative w-full aspect-[5/3] overflow-hidden rounded-2xl bg-white">
-    <img
-      class="group-hover:scale-105 transition duration-500 cursor-pointer"
-      src={src}
-      alt={entry.data.title}
-      style="position: absolute; inset: 0.5rem; width: calc(100% - 1rem); height: calc(100% - 1rem); object-fit: contain;"
-    />
+  <figure class="card-media">
+    <Thumb image={entry.data.image} />
   </figure>
-  <div class="p-3">
-    <h3 class="mb-1 text-base font-bold leading-snug">{entry.data.title}</h3>
-    <p class="text-xs leading-snug text-zinc-500 line-clamp-3">{entry.data.description}</p>
+  <div class="card-body">
+    <h3 class="mb-1 text-base font-bold leading-snug">
+      <a class="insert-link" href={entryHref(entry)}>{entry.data.title}</a>
+    </h3>
+    <p class="text-xs leading-snug text-zinc-600 line-clamp-3">{entry.data.description}</p>
+    {labels.length > 0 && <p class="card-platforms">{labels.join(' · ')}</p>}
   </div>
 </article>

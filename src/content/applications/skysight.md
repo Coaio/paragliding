@@ -1,6 +1,6 @@
 ---
 title: "SkySight"
-date: 2026-11-25
+date: 2026-12-27
 weight: 10
 tags: ["applications", "web", "weather"]
 category: "weather"
@@ -11,7 +11,7 @@ image: "images/skysight.png"
 
 SkySight is a soaring forecast. Set the activity to paragliding and the maps change to suit a slower wing. The useful view is the route forecast: draw the line you hope to fly and read a vertical slice of cloud base, wind, and where the thermals top out.
 
-It is a subscription. XCTrack, XCSoar, and SeeYou Navigator can take a task from it, so the plan on the website can become the task on the instrument.
+It is a subscription with a 7-day free trial, and it runs in the browser rather than as a phone app. XCTrack, XCSoar, and SeeYou Navigator can take a task from it, so the plan on the website can become the task on the instrument.
 
 ## What to look at
 

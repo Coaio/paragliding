@@ -18,6 +18,11 @@ const websiteLd = {
 
 <Base jsonLd={websiteLd}>
   <section class="home-intro">
+    <h1 class="home-title">Find the right app for your next flight</h1>
+    <p class="home-lead">
+      {applications.length} paragliding tools for weather, sites, navigation, and tracking, plus {tutorials.length} tutorials worth watching.
+    </p>
+    <Finder />
     <nav class="home-jump" aria-label="Categories">
       {
         groups.map((group) => (
@@ -26,7 +31,6 @@ const websiteLd = {
       }
       <a href="#tutorials">{SECTIONS.tutorials.title}</a>
     </nav>
-    <Finder />
   </section>
   {
     groups.map((group) => (

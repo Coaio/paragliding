@@ -1,17 +1,17 @@
 ---
 title: "Gaggle"
-date: 2026-11-25
+date: 2026-12-27
 weight: 10
-tags: ["applications", "android", "ios"]
+tags: ["applications", "android", "ios", "web"]
 category: "instruments"
 description: "Gaggle is Viszen's flight recorder for paragliding and paramotor, with a vario, live tracking, and a 3D replay."
 summary: "Gaggle is Viszen's flight recorder for paragliding and paramotor, with a vario, live tracking, and a 3D replay."
 image: "images/gaggle.png"
 ---
 
-Gaggle is a flight recorder for iPhone and Android, made by Viszen in South Africa. It logs the flight, shows climb and sink with a tone, and shares a live location so other pilots, or someone on the ground, can follow along. Nearby aircraft warnings come through SafeSky.
+Gaggle is a flight recorder for iPhone and Android, with a web app, made by Viszen in South Africa. It logs the flight, shows climb and sink with a tone, and shares a live location so other pilots, or someone on the ground, can follow along. Nearby aircraft warnings come through SafeSky.
 
-The free plan is the recorder, the basic instruments, the live track, and those traffic warnings. Paid plans add spoken cues, routes, airspace alerts, a thermal display, groups, and a 2D or 3D replay. The higher plan also adds site forecasts. A paid plan can send the track to XContest or PureTrack, and it can run on Apple Watch or Wear OS.
+The free plan is the recorder, the basic instruments, the live track, and those traffic warnings. Paid plans add spoken cues, routes, airspace alerts, a thermal display, groups, and a 2D or 3D replay. The higher plan also adds site forecasts. A paid plan can send the track to XContest or PureTrack, and it can run on Apple Watch, Wear OS, or Garmin watches.
 
 Gaggle calls the free plan Wingman. That is a plan name inside Gaggle, not the Wingman app.
 

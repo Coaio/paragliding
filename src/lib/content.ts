@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { entryPlatforms } from './platforms';
 import { APP_CATEGORIES, PAGE_SIZE, SECTIONS, humanize, withBase } from './site';
 
 export type Application = CollectionEntry<'applications'>;
@@ -38,18 +39,31 @@ export function groupApplications(applications: Application[]) {
   })).filter((group) => group.entries.length > 0);
 }
 
+// Tags that say what kind of listing something is, not what it is about.
+const GENERIC_TAGS = new Set(['applications', 'feature', 'web', 'android', 'ios']);
+
+function categoryOf(entry: Entry) {
+  return entry.collection === 'applications' ? entry.data.category : entry.collection;
+}
+
 export function relatedEntries(entry: Entry, all: Entry[], count = 2) {
-  const tags = new Set(entry.data.tags);
+  const tags = new Set(entry.data.tags.filter((tag) => !GENERIC_TAGS.has(tag)));
+  const platforms = new Set(entryPlatforms(entry));
   return all
     .filter((item) => !(item.collection === entry.collection && item.id === entry.id))
     .map((item) => ({
       item,
-      score: item.data.tags.filter((tag) => tags.has(tag)).length,
+      topic:
+        (categoryOf(item) === categoryOf(entry) ? 3 : 0) +
+        item.data.tags.filter((tag) => tags.has(tag)).length,
+      platform: entryPlatforms(item).filter((id) => platforms.has(id)).length,
     }))
-    .filter((item) => item.score > 0)
+    .filter((item) => item.topic > 0)
     .sort(
       (a, b) =>
-        b.score - a.score ||
+        b.topic - a.topic ||
+        b.platform - a.platform ||
+        a.item.data.weight - b.item.data.weight ||
         a.item.data.title.localeCompare(b.item.data.title, 'en', { sensitivity: 'base' }),
     )
     .slice(0, count)

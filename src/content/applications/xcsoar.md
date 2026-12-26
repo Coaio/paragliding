@@ -1,6 +1,6 @@
 ---
 title: "XCSoar"
-date: 2026-11-25
+date: 2026-12-27
 weight: 10
 tags: ["applications", "android", "ios"]
 category: "instruments"
@@ -24,5 +24,7 @@ The interface is dense. Plan on an evening of setup before you fly with it.
 It works offline once the maps and airspace are loaded. The project publishes a manual, and that is the way to learn the menus rather than tapping through them at launch.
 
 [XCSoar.org](https://xcsoar.org/)
+
+[App Store](https://apps.apple.com/app/id6741046464)
 
 [![Get it on Google Play](../../../static/images/google-play.png)](https://play.google.com/store/apps/details?id=org.xcsoar.play)

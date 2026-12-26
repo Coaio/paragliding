@@ -85,7 +85,7 @@ const favicon = (file: string) => withBase(`/${file}`);
     <link rel="apple-touch-icon" sizes="180x180" href={favicon('apple-touch-icon.png')} />
   </head>
   <body>
-    <header class="site-header border-b">
+    <header class="site-header border-b border-zinc-200">
       <Header />
     </header>
     <main class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -121,6 +121,15 @@ const favicon = (file: string) => withBase(`/${file}`);
             if (targetElement) toggleElement(targetElement);
           });
         });
+      });
+
+      // Keep aria-expanded in step with the menu, however it was opened or closed.
+      toggleButtons.forEach((button) => {
+        const target = document.getElementById(button.getAttribute("data-target") ?? "");
+        if (!target) return;
+        new MutationObserver(() => {
+          button.setAttribute("aria-expanded", String(target.classList.contains("open")));
+        }).observe(target, { attributes: true, attributeFilter: ["class"] });
       });
 
       document.addEventListener("click", (event) => {

@@ -1,13 +1,23 @@
 ---
 import ListPost from './ListPost.astro';
+import type { Entry } from '../lib/content';
 import { loadApplications } from '../lib/content';
 
-const recent = (await loadApplications()).slice(0, 5);
+interface Props {
+  title?: string;
+  entries?: Entry[];
+}
+
+const { title = 'Featured tools', entries = (await loadApplications()).slice(0, 5) } = Astro.props;
 ---
 
-<div class="lg:sticky lg:top-8">
-  <div class="space-y-6">
-    <h2 class="font-bold text-xl mb-8">Recent Post</h2>
-    {recent.map((entry) => <ListPost entry={entry} />)}
-  </div>
-</div>
+{
+  entries.length > 0 && (
+    <div class="lg:sticky lg:top-8">
+      <h2 class="font-bold text-xl mb-6">{title}</h2>
+      <div class="space-y-4">
+        {entries.map((entry) => <ListPost entry={entry} />)}
+      </div>
+    </div>
+  )
+}

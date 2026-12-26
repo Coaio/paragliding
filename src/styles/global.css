@@ -108,11 +108,12 @@
 }
 
 .home-intro {
-  margin-top: 3.25rem;
+  margin-top: 2.25rem;
   margin-bottom: 0.5rem;
 }
 
 .home-jump {
+  margin-top: 1rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -165,7 +166,7 @@
   flex: none;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #a1a1aa;
+  color: #71717a;
 }
 
 .home-group-text {
@@ -485,7 +486,7 @@
 }
 
 .finder-input::placeholder {
-  color: #a1a1aa;
+  color: #71717a;
 }
 
 .finder-input::-webkit-search-cancel-button {
@@ -565,7 +566,7 @@
 .finder-status {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #a1a1aa;
+  color: #71717a;
 }
 
 .finder-status:empty {
@@ -616,4 +617,227 @@
     flex-basis: 100%;
     max-width: none;
   }
+}
+
+/* Phones: one swipeable row of categories, so the first tools sit higher up. */
+@media (max-width: 639px) {
+  .home-intro {
+    margin-top: 1.75rem;
+  }
+
+  .home-jump {
+    flex-wrap: nowrap;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .home-jump::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-jump a {
+    flex: none;
+  }
+
+  /* Below 16px, iOS zooms the page when the field gets focus. */
+  .finder-input {
+    font-size: 1rem;
+  }
+}
+
+.home-title,
+.entry-title h1 {
+  font-family: Fraunces, Georgia, "Times New Roman", serif;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.home-title {
+  font-size: clamp(2rem, 1.5rem + 2.4vw, 3rem);
+}
+
+.home-lead {
+  max-width: 40rem;
+  margin: 0.7rem 0 1.4rem;
+  color: #52525b;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.insert-link:focus-visible {
+  outline: none;
+}
+
+.insert-link:focus-visible::before {
+  border-radius: 1rem;
+  outline: 2px solid #0d51bd;
+  outline-offset: 2px;
+}
+
+.thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Cards */
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 5 / 3;
+  padding: 0.75rem;
+  overflow: hidden;
+  border: 1px solid #f4f4f5;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.card-media .thumb {
+  transition: transform 0.5s ease;
+}
+
+.card:hover .card-media .thumb {
+  transform: scale(1.05);
+}
+
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0.75rem;
+}
+
+.card-platforms {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  color: #3f3f46;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.list-media {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  padding: 0.35rem;
+  overflow: hidden;
+  border: 1px solid #e4e4e7;
+  border-radius: 0.9rem;
+  background: #fff;
+}
+
+/* Entry pages */
+.entry-head {
+  margin-bottom: 2rem;
+}
+
+.entry-title {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.entry-title h1 {
+  color: #18181b;
+  font-size: clamp(1.9rem, 1.5rem + 1.8vw, 2.75rem);
+}
+
+.entry-logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  padding: 0.6rem;
+  border: 1px solid #e4e4e7;
+  border-radius: 1.25rem;
+  background: #fff;
+}
+
+.entry-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+}
+
+.entry-platforms li {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: #f4f4f5;
+  color: #3f3f46;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.entry-lead {
+  margin-top: 1.25rem;
+  color: #3f3f46;
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+
+.entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.entry-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.2rem;
+  border: 1px solid #d4d4d8;
+  border-radius: 999px;
+  color: #18181b;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.entry-btn:hover {
+  background: #f4f4f5;
+}
+
+.entry-btn-primary {
+  border-color: #0d51bd;
+  background: #0d51bd;
+  color: #fff;
+}
+
+.entry-btn-primary:hover {
+  background: #0a3f94;
+}
+
+.entry-btn:focus-visible {
+  outline: 2px solid #0d51bd;
+  outline-offset: 2px;
+}
+
+.entry-meta {
+  margin-top: 1.1rem;
+  color: #71717a;
+  font-size: 0.875rem;
+}
+
+.entry-photo .thumb {
+  height: auto;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 1rem;
 }

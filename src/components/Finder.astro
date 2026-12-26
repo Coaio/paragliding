@@ -55,6 +55,27 @@ import { PLATFORMS } from '../lib/platforms';
     const normalize = (value: string) =>
       value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 
+    // Keep the search in the address, so a filtered list can be shared and survives Back.
+    function remember() {
+      const params = new URLSearchParams(location.search);
+      const query = input.value.trim();
+      if (query) params.set('q', query);
+      else params.delete('q');
+      if (platform !== 'all') params.set('platform', platform);
+      else params.delete('platform');
+      const search = params.toString();
+      history.replaceState(history.state, '', `${location.pathname}${search ? `?${search}` : ''}${location.hash}`);
+    }
+
+    function restore() {
+      const params = new URLSearchParams(location.search);
+      input.value = params.get('q') ?? '';
+      const wanted = params.get('platform');
+      platform = pills.some((pill) => pill.dataset.platform === wanted) ? wanted! : 'all';
+      for (const pill of pills) pill.setAttribute('aria-pressed', String(pill.dataset.platform === platform));
+      if (input.value || platform !== 'all') apply();
+    }
+
     function apply() {
       const query = normalize(input.value);
       const terms = query.split(/\s+/).filter(Boolean);
@@ -93,6 +114,7 @@ import { PLATFORMS } from '../lib/platforms';
         ? `${visible} ${visible === 1 ? 'result' : 'results'}`
         : '';
       document.documentElement.classList.toggle('is-filtering', active);
+      remember();
     }
 
     function reset() {
@@ -117,6 +139,7 @@ import { PLATFORMS } from '../lib/platforms';
         apply();
       });
     }
+    restore();
     empty?.querySelector('[data-finder-reset]')?.addEventListener('click', reset);
   }
 </script>

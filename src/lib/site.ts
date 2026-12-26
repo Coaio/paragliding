@@ -71,8 +71,10 @@ export const CONTACT = {
   form: 'https://docs.google.com/forms/d/e/1FAIpQLSe3x0SUON0z69YPTavCd7b-tlsclAROdXXgjwixlSoW407Mmw/viewform?embedded=true',
 } as const;
 
+export const HOME_TITLE = `${SITE.title} - Apps, weather, maps and tutorials for pilots`;
+
 export function pageTitle(title?: string) {
-  if (!title || title === SITE.title) return SITE.title;
+  if (!title || title === SITE.title) return HOME_TITLE;
   return `${SITE.title} - ${title}`;
 }
 
@@ -87,6 +89,7 @@ export function plain(value: string) {
 }
 
 export function humanize(value: string) {
+  if (value.toLowerCase() === 'ios') return 'iOS';
   const spaced = value.replace(/[-_]/g, ' ').trim();
   if (!spaced) return spaced;
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
