@@ -11,6 +11,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/applications/',
     '/tutorials/',
     '/contact-us/',
+    '/privacy/',
     ...all.map((entry) => entryHref(entry)),
   ];
   const urls = paths
