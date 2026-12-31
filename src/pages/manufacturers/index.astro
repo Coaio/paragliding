@@ -97,18 +97,20 @@ const jsonLd = {
           >
             <div class="mfr-head">
               {brand.logo ? (
-                <span class:list={['mfr-logo', { 'mfr-logo-dark': brand.logoBg === 'dark' }]}>
+                <span class:list={['mfr-logo', { 'mfr-logo-wide': brand.logoShape === 'wide',
+                        'mfr-logo-dark': brand.logoBg === 'dark',
+                        'mfr-logo-tinted': brand.logoBg === 'tinted' }]}>
                   <img
                     src={withBase(brand.logo)}
                     alt={`${brand.name} logo`}
-                    width="64"
-                    height="64"
+                    width={brand.logoWidth ?? 160}
+                    height={brand.logoHeight ?? 68}
                     loading="lazy"
                     decoding="async"
                   />
                 </span>
               ) : (
-                <span class="mfr-mono" aria-hidden="true">{manufacturerInitials(brand.name)}</span>
+                <span class="mfr-mono" aria-hidden="true"><span class="mfr-mono-initials">{manufacturerInitials(brand.name)}</span></span>
               )}
               <div class="mfr-id">
                 <h2 class="mfr-name">
