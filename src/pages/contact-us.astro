@@ -1,15 +1,206 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CONTACT } from '../lib/site';
+import Aside from '../components/Aside.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { CONTACT, SITE } from '../lib/site';
 ---
 
 <Base title={CONTACT.title} description={CONTACT.description}>
-  <div class="py-14">
-    <h1 class="text-4xl font-bold mb-8">{CONTACT.title}</h1>
-    <iframe
-      src={CONTACT.form}
-      title="Contact form"
-      style="width: 100%; height: 720px; border: 0;"
-      allowfullscreen>Loading the form…</iframe>
+  <Breadcrumb items={[{ href: '/', label: SITE.title }]} />
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+    <div class="md:col-span-2">
+      <header class="mb-6">
+        <h1 class="text-4xl font-bold">{CONTACT.title}</h1>
+        <p class="mt-4 text-lg text-zinc-600">
+          Suggest an app, report a problem, or ask us anything about the directory. Your message reaches us the same way
+          as the website chat, and we reply by email.
+        </p>
+      </header>
+
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="contact-grid">
+          <div class="contact-field">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100" />
+          </div>
+          <div class="contact-field">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" />
+          </div>
+        </div>
+        <div class="contact-field">
+          <label for="contact-phone">Phone <span class="contact-optional">(optional)</span></label>
+          <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" />
+        </div>
+        <div class="contact-field">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="7" required maxlength="1800"></textarea>
+        </div>
+        <div class="contact-hp" aria-hidden="true">
+          <label for="contact-website">Website</label>
+          <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="contact-actions">
+          <button id="contact-submit" type="submit">Send message</button>
+          <p class="contact-note">
+            We use these details only to reply to you. See our <a href="/privacy/">privacy policy</a>.
+          </p>
+        </div>
+        <p id="contact-status" class="contact-status" role="status" aria-live="polite" hidden></p>
+        <noscript>
+          <p class="contact-status contact-status-error">
+            This form needs JavaScript. You can also use the chat button in the corner of the page.
+          </p>
+        </noscript>
+      </form>
+
+      <div id="contact-success" class="contact-success" role="status" tabindex="-1" hidden>
+        <h2>Thanks, your message has been sent.</h2>
+        <p>We'll get back to you by email.</p>
+        <button id="contact-again" type="button">Send another message</button>
+      </div>
+    </div>
+    <aside class="md:col-span-1">
+      <Aside />
+    </aside>
   </div>
 </Base>
+
+<script is:inline src="/assets/contact.js?v=20270101-1" defer></script>
+
+<style>
+  .contact-form {
+    border: 1px solid #e4e4e7;
+    border-top: 4px solid #0d51bd;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    background: #fff;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .contact-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+  }
+  .contact-field label {
+    font-weight: 600;
+    color: #18181b;
+  }
+  .contact-optional {
+    font-weight: 400;
+    color: #71717a;
+  }
+  .contact-field input,
+  .contact-field textarea {
+    width: 100%;
+    border: 1px solid #d4d4d8;
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.8rem;
+    font: inherit;
+    color: #18181b;
+    background: #fff;
+  }
+  .contact-field textarea {
+    resize: vertical;
+    min-height: 9rem;
+  }
+  .contact-field input:focus,
+  .contact-field textarea:focus {
+    outline: 2px solid #42b7f4;
+    outline-offset: 1px;
+    border-color: #0d51bd;
+  }
+  .contact-field [aria-invalid='true'] {
+    border-color: #dc2626;
+  }
+  .contact-hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  .contact-actions button,
+  .contact-success button {
+    background: #0d51bd;
+    color: #fff;
+    font-weight: 600;
+    border: 0;
+    border-radius: 0.5rem;
+    padding: 0.7rem 1.4rem;
+    cursor: pointer;
+  }
+  .contact-actions button:hover,
+  .contact-success button:hover {
+    background: #0a3f94;
+  }
+  .contact-actions button[disabled] {
+    opacity: 0.65;
+    cursor: progress;
+  }
+  .contact-note {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #52525b;
+  }
+  .contact-note a {
+    color: #0d51bd;
+    text-decoration: underline;
+  }
+  .contact-status {
+    margin: 1rem 0 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+  }
+  .contact-status-error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+  .contact-status-info {
+    background: #eff6ff;
+    color: #1e3a8a;
+    border: 1px solid #bfdbfe;
+  }
+  .contact-success {
+    border: 1px solid #bbf7d0;
+    border-top: 4px solid #16a34a;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    background: #f0fdf4;
+  }
+  .contact-success h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #14532d;
+  }
+  .contact-success p {
+    margin: 0 0 1rem;
+    color: #166534;
+  }
+  .contact-success button {
+    background: #fff;
+    color: #0d51bd;
+    border: 1px solid #0d51bd;
+  }
+  .contact-success button:hover {
+    background: #eff6ff;
+  }
+</style>

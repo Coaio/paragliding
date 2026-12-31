@@ -69,7 +69,6 @@ export const PAGE_SIZE = 18;
 export const CONTACT = {
   title: 'Contact us',
   description: 'Send a message about the paragliding app directory.',
-  form: 'https://docs.google.com/forms/d/e/1FAIpQLSe3x0SUON0z69YPTavCd7b-tlsclAROdXXgjwixlSoW407Mmw/viewform?embedded=true',
 } as const;
 
 export const HOME_TITLE = `${SITE.title} - Apps, weather, maps and tutorials for pilots`;
