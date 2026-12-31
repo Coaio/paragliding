@@ -13,6 +13,7 @@ export const MENU = [
   { name: 'Home', href: '/' },
   { name: 'Applications', href: '/applications/' },
   { name: 'Tutorials', href: '/tutorials/' },
+  { name: 'Manufacturers', href: '/manufacturers/' },
   { name: 'Contact us', href: '/contact-us/' },
 ] as const;
 

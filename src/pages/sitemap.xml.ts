@@ -10,6 +10,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/about/',
     '/applications/',
     '/tutorials/',
+    '/manufacturers/',
     '/contact-us/',
     '/privacy/',
     ...all.map((entry) => entryHref(entry)),

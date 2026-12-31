@@ -1,0 +1,209 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import {
+  MANUFACTURERS,
+  MANUFACTURER_CATEGORIES,
+  manufacturerInitials,
+  manufacturerSearchText,
+} from '../../data/manufacturers';
+import { tagExternalUrl } from '../../lib/links';
+import { SITE } from '../../lib/site';
+
+const brands = [...MANUFACTURERS].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+const total = brands.length;
+const countFor = (id: string) => brands.filter((b) => b.categories.includes(id as never)).length;
+const categoryLabel = (id: string) => MANUFACTURER_CATEGORIES.find((c) => c.id === id)?.label ?? id;
+const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+
+const pageUrl = new URL('/manufacturers/', SITE.url).href;
+const description = `Browse ${total} active paragliding equipment manufacturers: wing, harness, reserve, instrument and helmet makers, with country, categories and official websites.`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Paragliding equipment manufacturers',
+  description,
+  url: pageUrl,
+  numberOfItems: total,
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
+  itemListElement: brands.map((brand, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Organization',
+      name: brand.name,
+      url: brand.url,
+      ...(brand.country ? { address: { '@type': 'PostalAddress', addressCountry: brand.country } } : {}),
+    },
+  })),
+};
+---
+
+<Base title="Manufacturers" description={description} keywordsExtra={['paragliding manufacturers', 'paraglider brands', 'harness manufacturers', 'reserve parachute makers']} jsonLd={jsonLd}>
+  <Breadcrumb items={[{ href: '/', label: SITE.title }, { href: '/manufacturers/', label: 'Manufacturers' }]} />
+  <section class="home-intro mfr-intro">
+    <h1 class="home-title">Paragliding equipment manufacturers</h1>
+    <p class="home-lead">
+      {total} active manufacturers of paragliding wings, harnesses, reserves, instruments, helmets and other gear, each with its official website.
+    </p>
+    <div class="finder" data-mfr-finder role="search" aria-label="Search manufacturers">
+      <div class="finder-field">
+        <svg class="finder-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input
+          id="mfr-input"
+          class="finder-input"
+          type="search"
+          placeholder="Search brands, countries…"
+          aria-label="Search manufacturers"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="search"
+          data-mfr-input
+        />
+        <button type="button" class="finder-clear" data-mfr-clear aria-label="Clear search" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="finder-pills" role="group" aria-label="Filter by category">
+        <button type="button" class="finder-pill" data-category="all" aria-pressed="true">All</button>
+        {MANUFACTURER_CATEGORIES.map((category) => (
+          <button type="button" class="finder-pill" data-category={category.id} aria-pressed="false">
+            {category.label} <span class="mfr-pill-count">{countFor(category.id)}</span>
+          </button>
+        ))}
+      </div>
+      <p class="finder-status" data-mfr-status aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="mfr-list" aria-label="Manufacturers" data-mfr-list data-total={total}>
+    <ul class="mfr-grid">
+      {brands.map((brand) => {
+        const href = tagExternalUrl(brand.url);
+        return (
+          <li
+            class="mfr-card"
+            data-mfr-card
+            data-search={manufacturerSearchText(brand)}
+            data-categories={brand.categories.join(' ')}
+          >
+            <div class="mfr-head">
+              <span class="mfr-mono" aria-hidden="true">{manufacturerInitials(brand.name)}</span>
+              <div class="mfr-id">
+                <h2 class="mfr-name">
+                  <a class="insert-link" href={href} target="_blank" rel="noopener">{brand.name}</a>
+                </h2>
+                {brand.country && <p class="mfr-country">{brand.country}</p>}
+              </div>
+            </div>
+            <ul class="mfr-chips" aria-label="Categories">
+              {brand.categories.map((category) => <li>{categoryLabel(category)}</li>)}
+            </ul>
+            <p class="mfr-desc">{brand.description}</p>
+            <p class="mfr-link" aria-hidden="true">
+              <span>{hostOf(brand.url)}</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </p>
+          </li>
+        );
+      })}
+    </ul>
+    <div class="finder-empty" data-mfr-empty hidden>
+      <p class="finder-empty-title">No matching manufacturers</p>
+      <p class="finder-empty-text">Try a different word, or clear the filters to see every brand again.</p>
+      <button type="button" class="finder-reset" data-mfr-reset>Reset</button>
+    </div>
+    <p class="mfr-note">
+      Brands are listed when their website is live or they show clear activity in 2025–2026. Categories reflect each maker's current range and may change.
+    </p>
+  </section>
+</Base>
+
+<script>
+  const finder = document.querySelector<HTMLElement>('[data-mfr-finder]');
+  if (finder) {
+    const input = finder.querySelector<HTMLInputElement>('[data-mfr-input]')!;
+    const clear = finder.querySelector<HTMLButtonElement>('[data-mfr-clear]')!;
+    const status = finder.querySelector<HTMLElement>('[data-mfr-status]')!;
+    const pills = Array.from(finder.querySelectorAll<HTMLButtonElement>('[data-category]'));
+    const empty = document.querySelector<HTMLElement>('[data-mfr-empty]');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-mfr-card]'));
+    const total = cards.length;
+    let category = 'all';
+
+    const normalize = (value: string) =>
+      value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
+    // Keep the search in the address, so a filtered list can be shared and survives Back.
+    function remember() {
+      const params = new URLSearchParams(location.search);
+      const query = input.value.trim();
+      if (query) params.set('q', query);
+      else params.delete('q');
+      if (category !== 'all') params.set('category', category);
+      else params.delete('category');
+      const search = params.toString();
+      history.replaceState(history.state, '', `${location.pathname}${search ? `?${search}` : ''}${location.hash}`);
+    }
+
+    function apply() {
+      const terms = normalize(input.value).split(/\s+/).filter(Boolean);
+      const active = terms.length > 0 || category !== 'all';
+      let shown = 0;
+      for (const card of cards) {
+        const haystack = normalize(card.dataset.search ?? '');
+        const categories = (card.dataset.categories ?? '').split(' ').filter(Boolean);
+        const show = terms.every((term) => haystack.includes(term)) && (category === 'all' || categories.includes(category));
+        card.hidden = !show;
+        if (show) shown += 1;
+      }
+      clear.hidden = input.value.length === 0;
+      if (empty) empty.hidden = shown > 0;
+      status.textContent = active ? `${shown} of ${total} manufacturers` : '';
+      remember();
+    }
+
+    function restore() {
+      const params = new URLSearchParams(location.search);
+      input.value = params.get('q') ?? '';
+      const wanted = params.get('category');
+      category = pills.some((pill) => pill.dataset.category === wanted) ? wanted! : 'all';
+      for (const pill of pills) pill.setAttribute('aria-pressed', String(pill.dataset.category === category));
+      if (input.value || category !== 'all') apply();
+    }
+
+    function reset() {
+      input.value = '';
+      category = 'all';
+      for (const pill of pills) pill.setAttribute('aria-pressed', String(pill.dataset.category === 'all'));
+      apply();
+      input.focus();
+    }
+
+    input.addEventListener('input', apply);
+    input.addEventListener('search', apply);
+    clear.addEventListener('click', () => {
+      input.value = '';
+      apply();
+      input.focus();
+    });
+    for (const pill of pills) {
+      pill.addEventListener('click', () => {
+        category = pill.dataset.category ?? 'all';
+        for (const other of pills) other.setAttribute('aria-pressed', String(other === pill));
+        apply();
+      });
+    }
+    empty?.querySelector('[data-mfr-reset]')?.addEventListener('click', reset);
+    restore();
+  }
+</script>
