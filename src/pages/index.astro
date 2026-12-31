@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import HomeGroup from '../components/HomeGroup.astro';
+import LatestFeature from '../components/LatestFeature.astro';
 import Finder from '../components/Finder.astro';
 import { groupApplications, loadEntries } from '../lib/content';
 import { SECTIONS, SITE } from '../lib/site';
@@ -40,7 +41,6 @@ const websiteLd = {
         description={group.description}
         entries={group.entries}
         noun="tool"
-        feature={group.id === 'weather'}
       />
     ))
   }
@@ -51,4 +51,5 @@ const websiteLd = {
     entries={tutorials}
     noun="film"
   />
+  <LatestFeature />
 </Base>

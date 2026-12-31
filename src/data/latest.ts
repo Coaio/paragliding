@@ -1,4 +1,4 @@
-// The single "Latest" feature shown in the first grid on the home page.
+// The single "Latest" feature shown at the bottom of the home page.
 // To feature something new, update these fields.
 export interface LatestFeature {
   badge: string;

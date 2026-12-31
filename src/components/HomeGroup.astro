@@ -1,6 +1,5 @@
 ---
 import Card from './Card.astro';
-import LatestFeature from './LatestFeature.astro';
 import type { Entry } from '../lib/content';
 
 interface Props {
@@ -9,10 +8,9 @@ interface Props {
   description: string;
   entries: Entry[];
   noun: string;
-  feature?: boolean;
 }
 
-const { id, title, description, entries, noun, feature = false } = Astro.props;
+const { id, title, description, entries, noun } = Astro.props;
 const countLabel = `${entries.length} ${entries.length === 1 ? noun : `${noun}s`}`;
 ---
 
@@ -24,13 +22,7 @@ const countLabel = `${entries.length} ${entries.length === 1 ? noun : `${noun}s`
     </div>
     <p class="home-group-text">{description}</p>
   </header>
-  <div
-    class:list={[
-      'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4',
-      feature && 'home-grid-feature',
-    ]}
-  >
-    {feature && <LatestFeature />}
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4">
     {entries.map((entry) => <Card entry={entry} />)}
   </div>
 </section>

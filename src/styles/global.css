@@ -205,35 +205,10 @@
   }
 }
 
-/* "Latest" feature card in the first home grid */
-.home-grid-feature {
-  grid-auto-flow: dense;
-}
-
-.home-grid-feature > .latest {
-  grid-column: 1 / -1;
-}
-
-@media (min-width: 640px) {
-  .home-grid-feature > .latest {
-    grid-column: 2 / span 2;
-    grid-row: 1 / span 2;
-  }
-}
-
-@media (min-width: 1024px) {
-  .home-grid-feature > .latest {
-    grid-column: 3 / span 2;
-  }
-}
-
-@media (min-width: 1280px) {
-  .home-grid-feature > .latest {
-    grid-column: 4 / span 2;
-  }
-}
-
+/* "Latest" feature card at the bottom of the home page, above the footer */
 .latest {
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -430,16 +405,79 @@
 }
 
 
-/* From the 3-column breakpoint up, the feature spans two rows. Trim only the
-   empty sky above the wing (anchored to the bottom) so the card ends level
-   with the second row of app cards. */
-@media (min-width: 640px) {
+/* At the bottom of the home page, the feature becomes a horizontal card
+   on wider screens and stays stacked on smaller ones. */
+@media (min-width: 768px) {
+  .latest {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
   .latest-media {
-    aspect-ratio: 1000 / 625;
+    aspect-ratio: auto;
+    min-height: 22rem;
   }
 
   .latest-media img {
-    object-position: 50% 100%;
+    position: absolute;
+    inset: 0;
+    object-position: 15% 50%;
+  }
+
+  .latest-body {
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .latest-title {
+    font-size: 2.15rem;
+  }
+
+  .latest-text {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .latest-specs {
+    gap: 0.45rem;
+    margin-top: 1.1rem;
+  }
+
+  .latest-specs li {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .latest-actions {
+    padding-top: 1.4rem;
+  }
+
+  .latest-btn {
+    padding: 0.65rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .latest-media {
+    min-height: 26rem;
+  }
+
+  .latest-media img {
+    object-position: 50% 50%;
+  }
+
+  .latest-body {
+    padding: 2.5rem 3rem;
+  }
+
+  .latest-title {
+    font-size: 2.5rem;
+  }
+
+  .latest-text {
+    font-size: 1rem;
   }
 }
 
