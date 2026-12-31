@@ -9,7 +9,7 @@ summary: "pgPilot is a phone flight instrument with a vario, an offline map, air
 image: "images/pgpilot.png"
 ---
 
-pgPilot puts a vario, a map, and airspace on the phone, and it adds push-to-talk group radio over the internet. It is free and runs on Android, iPhone, and the web, with watch apps for Apple Watch, Wear OS, and Garmin. A Bluetooth vario can feed it altitude and wind. The map is meant to work after you have downloaded it, so a valley with no signal is still navigable.
+pgPilot puts a vario, a map, and airspace on the phone, and it adds push-to-talk group radio over the internet. It is freemium and runs on Android, iPhone, and the web, with watch apps for Apple Watch, Wear OS, and Garmin. There is a paid Supporter tier; without it, Apple Watch recording stops after 15 minutes. A Bluetooth vario can feed it altitude and wind. The map is meant to work after you have downloaded it, so a valley with no signal is still navigable.
 
 It is a flying display, not a certified instrument. Look outside.
 
