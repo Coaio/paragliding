@@ -7,6 +7,7 @@ import {
   manufacturerInitials,
   manufacturerSearchText,
 } from '../../data/manufacturers';
+import { withBase } from '../../lib/site';
 import { tagExternalUrl } from '../../lib/links';
 import { SITE } from '../../lib/site';
 
@@ -34,6 +35,7 @@ const jsonLd = {
       '@type': 'Organization',
       name: brand.name,
       url: brand.url,
+      ...(brand.logo ? { logo: new URL(withBase(brand.logo), SITE.url).href } : {}),
       ...(brand.country ? { address: { '@type': 'PostalAddress', addressCountry: brand.country } } : {}),
     },
   })),
@@ -94,7 +96,20 @@ const jsonLd = {
             data-categories={brand.categories.join(' ')}
           >
             <div class="mfr-head">
-              <span class="mfr-mono" aria-hidden="true">{manufacturerInitials(brand.name)}</span>
+              {brand.logo ? (
+                <span class:list={['mfr-logo', { 'mfr-logo-dark': brand.logoBg === 'dark' }]}>
+                  <img
+                    src={withBase(brand.logo)}
+                    alt={`${brand.name} logo`}
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              ) : (
+                <span class="mfr-mono" aria-hidden="true">{manufacturerInitials(brand.name)}</span>
+              )}
               <div class="mfr-id">
                 <h2 class="mfr-name">
                   <a class="insert-link" href={href} target="_blank" rel="noopener">{brand.name}</a>

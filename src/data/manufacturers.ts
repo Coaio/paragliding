@@ -23,6 +23,10 @@ export interface Manufacturer {
   url: string;
   /** One-sentence neutral description. */
   description: string;
+  /** Self-hosted logo under /images/manufacturers/. Missing when no usable logo was found. */
+  logo?: string;
+  /** Tile background behind the logo: dark for white or light logos. */
+  logoBg?: 'dark';
 }
 
 export const MANUFACTURERS: Manufacturer[] = [
@@ -32,6 +36,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses'],
     url: 'https://www.advance.swiss/',
     description: 'Swiss manufacturer based in Thun that makes paragliders and harnesses, and distributes the Companion reserve range.',
+    logo: '/images/manufacturers/advance.webp',
   },
   {
     name: 'Aerotech',
@@ -39,6 +44,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings'],
     url: 'https://fly-aerotech.com/',
     description: 'French brand from Vence, launched in 2026, offering affordably priced wings such as the A1 and the A42 tandem.',
+    logo: '/images/manufacturers/aerotech.webp',
   },
   {
     name: 'AirDesign',
@@ -46,6 +52,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves'],
     url: 'https://ad-gliders.com/',
     description: 'Brand founded in 2011 in the Austrian Tyrol and now based in Switzerland, known for hike-and-fly, cross-country and mini wings.',
+    logo: '/images/manufacturers/airdesign.webp',
   },
   {
     name: 'AirG',
@@ -53,6 +60,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings'],
     url: 'https://airg.family/',
     description: 'Innsbruck-based maker of acro and freestyle paragliders, created by acro pilots.',
+    logo: '/images/manufacturers/airg.webp',
   },
   {
     name: 'Air-Sport',
@@ -60,6 +68,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings'],
     url: 'https://www.airsport.pl/',
     description: 'Polish paraglider manufacturer and service centre based in Zakopane.',
+    logo: '/images/manufacturers/air-sport.webp',
   },
   {
     name: 'AIR Vuisa',
@@ -67,6 +76,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['harnesses', 'reserves', 'other'],
     url: 'https://airvuisa.com/',
     description: 'Serbian maker of ultralight reserves and harnesses aimed mainly at hike-and-fly pilots, plus risers and containers.',
+    logo: '/images/manufacturers/air-vuisa.webp',
   },
   {
     name: 'AIR³ (Berfon)',
@@ -74,6 +84,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['instruments'],
     url: 'https://www.fly-air3.com/en/',
     description: 'Belgian company Berfon makes the AIR³, a rugged Android flight instrument with vario, GPS and live tracking.',
+    logo: '/images/manufacturers/air3.webp',
   },
   {
     name: 'Apco Aviation',
@@ -81,6 +92,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves', 'helmets'],
     url: 'https://www.apcoaviation.com/',
     description: 'Long-established manufacturer from Caesarea with a broad range of paragliders, tandems, harnesses, reserves and helmets.',
+    logo: '/images/manufacturers/apco-aviation.webp',
   },
   {
     name: 'Ascendant',
@@ -88,12 +100,14 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['harnesses', 'other'],
     url: 'https://fly-ascendant.com/',
     description: 'French brand from the Alps that makes paragliding harnesses, backpacks and accessories in France.',
+    logo: '/images/manufacturers/ascendant.webp',
   },
   {
     name: 'Ascent',
     categories: ['instruments'],
     url: 'https://www.ascentvario.com/',
     description: 'Maker of the compact Ascent h2 varios, which can be worn on the wrist or mounted on a riser.',
+    logo: '/images/manufacturers/ascent.webp',
   },
   {
     name: 'AustriAlpin',
@@ -101,6 +115,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['other'],
     url: 'https://www.austrialpin.at/',
     description: 'Tyrolean manufacturer of carabiners and buckles, including a dedicated range for paragliding, tandem and acro.',
+    logo: '/images/manufacturers/austrialpin.webp',
   },
   {
     name: 'Axis',
@@ -108,6 +123,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves'],
     url: 'https://axispara.cz/',
     description: 'Czech brand that has manufactured wings in Europe since 2001, with cross-country, tandem, mini-wing, harness and reserve models.',
+    logo: '/images/manufacturers/axis.webp',
   },
   {
     name: 'Baiuca Sport',
@@ -115,6 +131,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['reserves'],
     url: 'https://baiucasport.com.br/',
     description: 'Brazilian parachute maker founded in 1978 that produces paragliding reserve parachutes, including the lightweight Maxi Condor Light and Light Condor.',
+    logo: '/images/manufacturers/baiuca-sport.webp',
   },
   {
     name: 'Bello',
@@ -122,6 +139,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['harnesses'],
     url: 'https://www.flybello.com/',
     description: 'French maker of the Castroy hybrid harness for cross-country and sport-class competition flying.',
+    logo: '/images/manufacturers/bello.webp',
   },
   {
     name: 'BGD (Bruce Goldsmith Design)',
@@ -129,6 +147,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves'],
     url: 'https://www.flybgd.com/en/',
     description: 'Brand founded in 2012 by designer Bruce Goldsmith, with distribution in Austria, offering paragliders, harnesses and reserves.',
+    logo: '/images/manufacturers/bgd.webp',
   },
   {
     name: 'BlueFlyVario',
@@ -136,12 +155,15 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['instruments'],
     url: 'https://www.blueflyvario.com/',
     description: 'Australian maker of small audio varios that measure climb and altitude many times per second.',
+    logo: '/images/manufacturers/blueflyvario.webp',
   },
   {
     name: 'BogdanFly',
     categories: ['harnesses'],
     url: 'https://bogdanfly.ltd/',
     description: 'Maker of ultralight cocoon harnesses of Ukrainian origin, with a workshop in Portugal.',
+    logo: '/images/manufacturers/bogdanfly.webp',
+    logoBg: 'dark',
   },
   {
     name: 'Companion',
@@ -149,6 +171,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['reserves'],
     url: 'https://www.companion.aero/',
     description: 'Swiss reserve brand distributed by Advance Thun, known for its square-round SQR reserves for paragliding, hike and fly and paramotoring.',
+    logo: '/images/manufacturers/companion.webp',
   },
   {
     name: 'Davinci',
@@ -156,6 +179,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses'],
     url: 'https://www.flydavinci.com/',
     description: 'South Korean manufacturer founded in 2016 that makes paragliders and harnesses.',
+    logo: '/images/manufacturers/davinci.webp',
   },
   {
     name: 'Delcotex',
@@ -163,6 +187,8 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['other'],
     url: 'https://delcotex.de/',
     description: 'German technical textile manufacturer and PMA member that supplies fabrics used in paragliding equipment.',
+    logo: '/images/manufacturers/delcotex.webp',
+    logoBg: 'dark',
   },
   {
     name: 'Digifly',
@@ -170,6 +196,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['instruments'],
     url: 'https://digifly.com/',
     description: 'Italian instrument maker from Bologna, producing flight instruments for paragliding and hang gliding since 1989.',
+    logo: '/images/manufacturers/digifly.webp',
   },
   {
     name: 'Dudek',
@@ -177,6 +204,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves'],
     url: 'https://dudek.eu/',
     description: 'Polish manufacturer from Bydgoszcz, well known for paramotor wings, with its own free-flight paragliders, harnesses and reserves.',
+    logo: '/images/manufacturers/dudek.webp',
   },
   {
     name: 'Edelrid',
@@ -184,6 +212,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['other'],
     url: 'https://edelrid.com/int-en',
     description: 'German rope and climbing equipment maker and PMA member that produces paraglider lines.',
+    logo: '/images/manufacturers/edelrid.webp',
   },
   {
     name: 'Fly The Earth',
@@ -191,6 +220,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['harnesses', 'other'],
     url: 'https://flytheearth.com/',
     description: 'Bulgarian maker of harnesses for acrobatic and BASE paragliding, including the 2RS and the 3RS acro base harness, plus flight clothing and accessories.',
+    logo: '/images/manufacturers/fly-the-earth.webp',
   },
   {
     name: 'Finsterwalder & Charly',
@@ -198,6 +228,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['harnesses', 'reserves', 'helmets', 'other'],
     url: 'https://finsterwalder-charly.de/',
     description: 'Munich company making free-flight equipment since 1974, including harnesses, Charly reserves, helmets and carabiners.',
+    logo: '/images/manufacturers/finsterwalder-charly.webp',
   },
   {
     name: 'Flow Paragliders',
@@ -205,6 +236,8 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'reserves'],
     url: 'https://www.flowparagliders.com.au/',
     description: 'Australian brand of cross-country and competition wings that also makes reserves.',
+    logo: '/images/manufacturers/flow-paragliders.webp',
+    logoBg: 'dark',
   },
   {
     name: 'Flugsau',
@@ -212,6 +245,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['harnesses', 'reserves', 'other'],
     url: 'https://www.flugsau.ch/',
     description: 'Swiss workshop in Grafenort that develops and produces paragliding harnesses, reserves, flight decks and accessories.',
+    logo: '/images/manufacturers/flugsau.webp',
   },
   {
     name: 'Fluid Wings',
@@ -219,6 +253,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings'],
     url: 'https://www.fluidwings.com/',
     description: 'US maker from DeLand, Florida, that builds paragliders, mini and speed wings, parakites and skydiving wings.',
+    logo: '/images/manufacturers/fluid-wings.webp',
   },
   {
     name: 'Flymaster',
@@ -226,6 +261,8 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['instruments'],
     url: 'https://www.flymaster.net/',
     description: 'Portuguese maker of varios, GPS instruments, live trackers and flight accessories for paragliding and hang gliding.',
+    logo: '/images/manufacturers/flymaster.webp',
+    logoBg: 'dark',
   },
   {
     name: 'Gin Gliders',
@@ -233,6 +270,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves'],
     url: 'https://www.gingliders.com/en/',
     description: 'South Korean manufacturer founded by Gin Seok Song, with a wide range of paragliders, tandems, harnesses and reserves.',
+    logo: '/images/manufacturers/gin-gliders.webp',
   },
   {
     name: 'High Adventure',
@@ -240,6 +278,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['reserves', 'other'],
     url: 'https://www.highadventure.ch/',
     description: 'Swiss maker of the Beamer reserve systems, which also sells gloves and flying accessories.',
+    logo: '/images/manufacturers/high-adventure.webp',
   },
   {
     name: 'Icaro 2000',
@@ -247,6 +286,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['helmets'],
     url: 'https://www.icaro2000.com/',
     description: 'Italian company that designs and makes hang gliders and sports helmets used by free-flight pilots.',
+    logo: '/images/manufacturers/icaro-2000.webp',
   },
   {
     name: 'Icaro Paragliders',
@@ -254,6 +294,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves', 'helmets'],
     url: 'https://icaro-paragliders.com/en/',
     description: 'Bavarian brand from Flintsbach with school and intermediate paragliders, harnesses, reserves and helmets.',
+    logo: '/images/manufacturers/icaro-paragliders.webp',
   },
   {
     name: 'iFLY Gliders',
@@ -261,6 +302,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves'],
     url: 'https://iflygliders.com/',
     description: 'Turkish manufacturer based in Fethiye that makes paragliders, tandem and acro wings, harnesses and reserves.',
+    logo: '/images/manufacturers/ifly-gliders.webp',
   },
   {
     name: 'Independence',
@@ -268,6 +310,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves', 'helmets'],
     url: 'https://www.independence.aero/',
     description: 'Brand of Fly-Market in Eisenberg, Germany, offering paragliders, harnesses, reserves and helmets.',
+    logo: '/images/manufacturers/independence.webp',
   },
   {
     name: 'ITV Wings',
@@ -275,6 +318,8 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings'],
     url: 'https://www.itv-wings.com/en/',
     description: 'French firm from near Lake Annecy that makes paragliders, paramotor wings and mini wings.',
+    logo: '/images/manufacturers/itv-wings.webp',
+    logoBg: 'dark',
   },
   {
     name: 'Kimfly',
@@ -282,6 +327,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['reserves'],
     url: 'https://www.kimfly.si/',
     description: 'Slovenian maker of lightweight paragliding reserves, including solo and tandem models.',
+    logo: '/images/manufacturers/kimfly.webp',
   },
   {
     name: 'Kortel Design',
@@ -289,6 +335,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['harnesses', 'other'],
     url: 'https://www.korteldesign.com/',
     description: 'French designer from Sallanches specialising in lightweight and competition harnesses, backpacks and accessories.',
+    logo: '/images/manufacturers/kortel-design.webp',
   },
   {
     name: 'Level Wings',
@@ -296,6 +343,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses'],
     url: 'https://levelwings.com/',
     description: 'French brand founded in 2018 by François Bon, making speed wings, mini wings, paragliders, tandems and parakites.',
+    logo: '/images/manufacturers/level-wings.webp',
   },
   {
     name: 'Liros',
@@ -303,6 +351,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['other'],
     url: 'https://www.liros.com/',
     description: 'German rope manufacturer that produces paraglider lines and other flight-sport lines.',
+    logo: '/images/manufacturers/liros.webp',
   },
   {
     name: 'Little Cloud',
@@ -310,6 +359,8 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses'],
     url: 'https://littlecloud.fr/',
     description: 'French pioneer of versatile mini wings that also makes paragliders, parakites and harnesses.',
+    logo: '/images/manufacturers/little-cloud.webp',
+    logoBg: 'dark',
   },
   {
     name: 'Mac Para',
@@ -317,6 +368,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses'],
     url: 'https://www.macpara.com/en',
     description: 'Czech manufacturer from Rožnov pod Radhoštěm with a full range of paragliders, tandems, paramotor wings and harnesses.',
+    logo: '/images/manufacturers/mac-para.webp',
   },
   {
     name: 'Maya Gliders',
@@ -324,6 +376,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings'],
     url: 'https://www.mayagliders.com/',
     description: 'Turkish paraglider manufacturer and flying school based in Fethiye.',
+    logo: '/images/manufacturers/maya-gliders.webp',
   },
   {
     name: 'MCC Aviation',
@@ -331,6 +384,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves'],
     url: 'https://mccaviation.ch/',
     description: 'Swiss manufacturer in Grandvaux making beginner and intermediate paragliders, tandems, harnesses and reserves.',
+    logo: '/images/manufacturers/mcc-aviation.webp',
   },
   {
     name: 'NAC Intercom',
@@ -338,6 +392,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['helmets', 'other'],
     url: 'https://www.nac-inter.com/en/',
     description: 'Spanish maker of flight helmets with intercom, plus headsets, intercoms and radios for free flight and paramotoring.',
+    logo: '/images/manufacturers/nac-intercom.webp',
   },
   {
     name: 'NABLA',
@@ -345,6 +400,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings'],
     url: 'https://www.nabladesign.cz/',
     description: 'Czech paraglider brand from Kladno, started by former members of the Gradient design team, with the Tea4Two tandem and a new EN A wing in development.',
+    logo: '/images/manufacturers/nabla.webp',
   },
   {
     name: 'Naviter',
@@ -352,6 +408,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['instruments'],
     url: 'https://naviter.com/',
     description: 'Slovenian company from Kranj that makes Oudie, Omni and Nimo flight instruments and the SeeYou software, and now includes Flytec.',
+    logo: '/images/manufacturers/naviter.webp',
   },
   {
     name: 'Near Birds',
@@ -359,6 +416,8 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['harnesses'],
     url: 'https://harnesses-nearbirds.com/',
     description: 'Ukrainian brand that makes paragliding harnesses for cross-country, competition, hike and fly, beginners and tandem.',
+    logo: '/images/manufacturers/near-birds.webp',
+    logoBg: 'dark',
   },
   {
     name: 'NEO',
@@ -366,6 +425,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['harnesses', 'other'],
     url: 'https://neoatelier.fr/',
     description: 'French workshop on Lake Annecy that makes paragliding harnesses, speedriding harnesses and backpacks in France.',
+    logo: '/images/manufacturers/neo.webp',
   },
   {
     name: 'Nervures',
@@ -373,6 +433,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses'],
     url: 'https://www.nervures.com/',
     description: 'Craft manufacturer from the French Pyrenees focused on lightweight mountain paragliders, mini wings and tandems.',
+    logo: '/images/manufacturers/nervures.webp',
   },
   {
     name: 'Niviuk',
@@ -380,6 +441,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves'],
     url: 'https://niviuk.com/',
     description: 'Spanish brand from Girona with a wide range of paragliders, tandems, harnesses, reserves and accessories.',
+    logo: '/images/manufacturers/niviuk.webp',
   },
   {
     name: 'Nova',
@@ -387,12 +449,14 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves'],
     url: 'https://www.nova.eu/en/',
     description: 'Austrian manufacturer founded in 1989 and based in Terfens, Tyrol, making paragliders, harnesses and reserves.',
+    logo: '/images/manufacturers/nova.webp',
   },
   {
     name: 'Onepolar',
     categories: ['wings', 'helmets', 'other'],
     url: 'https://www.flyonepolar.com/',
     description: 'Maker of paragliding wings and accessories including helmets, flight decks, bags and flying suits.',
+    logo: '/images/manufacturers/onepolar.webp',
   },
   {
     name: 'Ozone',
@@ -400,6 +464,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves'],
     url: 'https://flyozone.com/paragliders',
     description: 'French brand based in Le Bar-sur-Loup, prominent in competition and cross-country, making paragliders, speed wings, harnesses and reserves.',
+    logo: '/images/manufacturers/ozone.webp',
   },
   {
     name: 'Papillon',
@@ -407,6 +472,8 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses'],
     url: 'https://papillon-paragliders.com/de/',
     description: 'German brand from the Wasserkuppe making EN-A and EN-B paragliders, a tandem, harnesses and accessories.',
+    logo: '/images/manufacturers/papillon.webp',
+    logoBg: 'dark',
   },
   {
     name: 'PHI',
@@ -414,6 +481,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves', 'other'],
     url: 'https://www.phi-air.com/',
     description: 'Austrian brand founded in 2017 by Hannes Papesh, making paragliders, the Cabrio harness, reserves and risers.',
+    logo: '/images/manufacturers/phi.webp',
   },
   {
     name: 'Plume',
@@ -421,6 +489,8 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings'],
     url: 'https://plumeparagliders.com/',
     description: 'French brand from Briançon, founded in December 2025, focused on light and ultralight paragliders.',
+    logo: '/images/manufacturers/plume.webp',
+    logoBg: 'dark',
   },
   {
     name: 'POK Fly',
@@ -428,6 +498,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['harnesses'],
     url: 'https://www.pok-fly.com/',
     description: 'Czech harness maker, formerly Karpo Fly, producing lightweight and hike-and-fly harnesses.',
+    logo: '/images/manufacturers/pok-fly.webp',
   },
   {
     name: 'Porcher Industries',
@@ -435,6 +506,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['other'],
     url: 'https://www.porcher-ind.com/',
     description: 'French technical textile group and PMA member whose sport fabrics are widely used for paraglider canopies.',
+    logo: '/images/manufacturers/porcher-industries.webp',
   },
   {
     name: 'Profly',
@@ -442,6 +514,8 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses'],
     url: 'https://www.profly.org/',
     description: 'Munich-based maker of the Leeloo paragliders and the Kinetic harness, run by test pilots and designers.',
+    logo: '/images/manufacturers/profly.webp',
+    logoBg: 'dark',
   },
   {
     name: 'Sky Country',
@@ -449,6 +523,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves', 'helmets'],
     url: 'https://sky-country.com/',
     description: 'Ukrainian manufacturer of cross-country and paramotor wings, harnesses, reserves and helmets.',
+    logo: '/images/manufacturers/sky-country.webp',
   },
   {
     name: 'Sky Paragliders',
@@ -456,6 +531,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses'],
     url: 'https://sky-cz.com/',
     description: 'Czech manufacturer from Frýdlant nad Ostravicí, active since 1988, which merged with Drift Paragliders in 2024.',
+    logo: '/images/manufacturers/sky-paragliders.webp',
   },
   {
     name: 'SkyBean',
@@ -463,6 +539,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['instruments', 'other'],
     url: 'https://skybean.eu/',
     description: 'Slovak maker from Bratislava of the SkyDrop and Sø varios and the ChaseCam follow camera.',
+    logo: '/images/manufacturers/skybean.webp',
   },
   {
     name: 'Skyjam',
@@ -477,6 +554,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves'],
     url: 'https://www.skyman.aero/',
     description: 'German brand of Fly-Market specialising in lightweight paragliders, harnesses and reserves for hike and fly and cross-country.',
+    logo: '/images/manufacturers/skyman.webp',
   },
   {
     name: 'Skytraxx',
@@ -484,6 +562,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['instruments'],
     url: 'https://www.skytraxx.eu/',
     description: 'German maker from the Black Forest that develops and builds varios for paraglider and hang glider pilots.',
+    logo: '/images/manufacturers/skytraxx.webp',
   },
   {
     name: 'Skywalk',
@@ -491,6 +570,8 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves'],
     url: 'https://skywalk.info/',
     description: 'Bavarian manufacturer from Marquartstein known for its Jet Flap wings, with harnesses and reserves as well.',
+    logo: '/images/manufacturers/skywalk.webp',
+    logoBg: 'dark',
   },
   {
     name: 'Sol Paragliders',
@@ -498,6 +579,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves'],
     url: 'https://solparagliders.com.br/',
     description: 'Brazilian manufacturer from Jaraguá do Sul, one of the largest in Latin America, making paragliders, harnesses and reserves.',
+    logo: '/images/manufacturers/sol-paragliders.webp',
   },
   {
     name: 'Stodeus',
@@ -505,6 +587,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['instruments'],
     url: 'https://www.stodeus.com/fr/',
     description: 'French maker of small solar-powered audio varios and GPS loggers for paragliding.',
+    logo: '/images/manufacturers/stodeus.webp',
   },
   {
     name: 'Supair',
@@ -512,6 +595,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves', 'helmets'],
     url: 'https://supair.com/',
     description: 'French manufacturer from Annecy, long known for harnesses and reserves, which also makes paragliders and helmets.',
+    logo: '/images/manufacturers/supair.webp',
   },
   {
     name: 'Swing',
@@ -519,6 +603,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves'],
     url: 'https://www.swing.de/',
     description: 'German manufacturer from Landsberied, developer of the RAST system, making paragliders, harnesses and reserves.',
+    logo: '/images/manufacturers/swing.webp',
   },
   {
     name: 'Syride',
@@ -526,6 +611,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['instruments'],
     url: 'https://www.syride.com/en/home',
     description: 'French maker of compact varios and GPS flight instruments, founded in 2010 at Saint-Hilaire-du-Touvet.',
+    logo: '/images/manufacturers/syride.webp',
   },
   {
     name: 'Triple Seven',
@@ -533,6 +619,8 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves'],
     url: 'https://777gliders.com/',
     description: 'Slovenian brand from Ajdovščina making paragliders, lightweight wings, tandems, harnesses and reserves.',
+    logo: '/images/manufacturers/triple-seven.webp',
+    logoBg: 'dark',
   },
   {
     name: 'Troy Paragliders',
@@ -540,6 +628,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings'],
     url: 'https://www.troyparagliders.com/',
     description: 'Turkish manufacturer from Çanakkale making paragliders such as the EN-A T-era and the tandem T-win.',
+    logo: '/images/manufacturers/troy-paragliders.webp',
   },
   {
     name: 'U-Turn',
@@ -547,6 +636,8 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses', 'reserves'],
     url: 'https://u-turn.de/',
     description: 'German manufacturer from Tuningen, strong in acro wings, with standard and paramotor ranges, harnesses and reserves.',
+    logo: '/images/manufacturers/u-turn.webp',
+    logoBg: 'dark',
   },
   {
     name: 'UP Paragliders',
@@ -554,6 +645,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings', 'harnesses'],
     url: 'https://www.up-paragliders.com/',
     description: 'Historic German brand from Garmisch-Partenkirchen making paragliders and harnesses.',
+    logo: '/images/manufacturers/up-paragliders.webp',
   },
   {
     name: 'Volirium',
@@ -561,6 +653,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['instruments'],
     url: 'https://www.volirium.com/',
     description: 'Swiss company from Zürich that makes the P1 smart vario and supports Flytec and Bräuniger instruments.',
+    logo: '/images/manufacturers/volirium.webp',
   },
   {
     name: 'Vril Wings',
@@ -568,6 +661,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings'],
     url: 'https://vril-wings.com/',
     description: 'Austrian maker from the Montafon valley, founded in 2021, specialising in single-skin mini wings.',
+    logo: '/images/manufacturers/vril-wings.webp',
   },
   {
     name: 'Way Gliders',
@@ -575,6 +669,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings'],
     url: 'https://www.waygliders.com/',
     description: 'French brand selling paragliders directly, including acro, hike-and-fly and tandem wings.',
+    logo: '/images/manufacturers/way-gliders.webp',
   },
   {
     name: 'Windtech',
@@ -582,6 +677,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings'],
     url: 'https://www.windtech.es/',
     description: 'Spanish manufacturer from Gijón making paragliders for thermal and coastal flying, including tandems.',
+    logo: '/images/manufacturers/windtech.webp',
   },
   {
     name: 'Woody Valley',
@@ -589,6 +685,8 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['harnesses', 'reserves'],
     url: 'https://www.woodyvalley.com/',
     description: 'Italian manufacturer from Trento that has made paragliding and hang gliding harnesses since 1985, plus reserves.',
+    logo: '/images/manufacturers/woody-valley.webp',
+    logoBg: 'dark',
   },
   {
     name: 'XC Tracer',
@@ -596,6 +694,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['instruments'],
     url: 'https://www.xctracer.com/',
     description: 'Swiss maker from Bern of varios with low-delay response, including models with FLARM, FANET and ADS-L.',
+    logo: '/images/manufacturers/xc-tracer.webp',
   },
   {
     name: 'X-dream Fly',
@@ -603,6 +702,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['reserves'],
     url: 'https://www.x-dreamfly.ch/',
     description: 'Austrian maker of paragliding reserves that also runs safety training and tandem flights.',
+    logo: '/images/manufacturers/x-dream-fly.webp',
   },
   {
     name: 'Zoom',
@@ -610,6 +710,7 @@ export const MANUFACTURERS: Manufacturer[] = [
     categories: ['wings'],
     url: 'https://www.zoom-paragliders.com/',
     description: 'Austrian manufacturer from Fügen, Tyrol, with a compact range of paragliders from EN A to two-line sport wings.',
+    logo: '/images/manufacturers/zoom.webp',
   },
 ];
 
